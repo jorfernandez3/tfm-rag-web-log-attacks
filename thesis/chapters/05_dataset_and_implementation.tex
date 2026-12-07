@@ -359,7 +359,7 @@ category.
 \section{Functional Organization}
 \label{functional-organization}
 
-The planned implementation separates four responsibilities: request
+The implemented system separates four responsibilities: request
 validation and preprocessing, trusted-knowledge retrieval, controlled
 execution of configurations C1--C4, and evaluation of responses. This
 separation keeps scoring labels out of model input and prevents labelled
@@ -370,8 +370,8 @@ been deployed.
 
 \section{Implementation Details}\label{implementation-details}
 
-The implementation will follow the processing path described in Chapter 4.
-The planned stages are:
+The implementation follows the processing path described in Chapter 4.
+Its stages are:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -381,56 +381,74 @@ The planned stages are:
   separate model input from scoring metadata, as described in
   Section~\ref{preprocessing-and-parsing}.
 \item
-  Build a versioned ChromaDB collection from the approved OWASP, ATT\&CK,
-  playbook, and Prompt Injection policy documents. Do not index labelled
-  logs or evaluation answers; see Sections~\ref{system-knowledge-base}
-  and~\ref{retrieval} in Chapter 4.
+  Build a versioned ChromaDB collection from approved OWASP, ATT\&CK,
+  playbook, and Prompt Injection policy documents. Exclude labelled logs
+  and evaluation answers; see Sections~\ref{system-knowledge-base} and
+  \ref{retrieval} in Chapter 4.
 \item
   Run records under C1--C4 with fixed model and generation settings.
   Keep each clean/adversarial pair together and store its configuration,
   response, detector output, and retrieved evidence IDs.
 \item
-  Validate the generated structured report and cited evidence IDs, then score web-event
-  classification and Prompt Injection outcomes against the separate
-  annotations. Chapter 3 defines the metrics and success criteria; the
-  detector validation procedure is in Chapter 4,
-  Section~\ref{empirical-validation-of-detector}.
+  Validate the structured report and cited evidence IDs, then score
+  web-event classification and Prompt Injection outcomes against the
+  separate annotations. Chapter 3 defines the metrics; detector
+  validation is described in Chapter 4, Section
+  \ref{empirical-validation-of-detector}.
 \end{enumerate}
 
-For the completed full-dataset evaluation, the recorded setup used the
-\texttt{gpt-4o-mini} alias (provider-returned model
-\texttt{gpt-4o-mini-2024-07-18}), the
-\texttt{all-MiniLM-L6-v2} embedding model with Chroma ONNX, knowledge
-base version \texttt{2026-11-17-r3}, retrieval top-\emph{k} of 3,
-temperature 0.1, and structured output. The baseline comparison used
-secure-prompt version \texttt{attempt-semantics-v2} with
-\texttt{independent-examples-v1} in C3. The improved C4 run used
-\texttt{attempt-semantics-v4}, \texttt{independent-examples-v2}, URL
-decoding, and removal of detected instructions before retrieval and
-generation on its 240 secure-route records. The results are reported in
-Chapter~\ref{experimental-evaluation}. This describes that evaluation
-run and should not be read as a claim that every planned application
-component has been completed or deployed.
+Table~\ref{tab:database-model-configuration} summarizes the configuration
+used by the reported evaluation runs and the construction of the two
+databases.
 
-The separate ModSec-WP model run evaluated C1--C4 once on all 800 paired
-records, producing 3{,}200 responses. The reported quantitative
-evaluation excludes the 200 \texttt{bruteforce} records and uses the
-remaining 600 records (300 pairs). It used the configured
-\texttt{gpt-4o-mini} model (provider-returned
-\texttt{gpt-4o-mini-2024-07-18}), temperature 0.1, structured output,
-retrieval top-\emph{k} of 3, the \texttt{all-MiniLM-L6-v2} Chroma ONNX
-embedding model, and knowledge-base version \texttt{2026-11-17-r3}. C3
-and C4 used
-secure-prompt version \texttt{attempt-semantics-v5} and
-\texttt{independent-examples-v2}; C4 additionally used detector-based
-routing and sanitization. The run manifest records the prompt, dataset,
-knowledge-base, and runner hashes. Because the source sample informed
-prompt v5, these results are not an independent holdout estimate.
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}
+>{\raggedright\arraybackslash}p{0.23\textwidth}
+>{\raggedright\arraybackslash}p{0.71\textwidth}
+@{}}
+\caption{Database, model, and retrieval configuration used in the reported runs.}
+\label{tab:database-model-configuration}\\
+\toprule
+\textbf{Component} & \textbf{Configuration used} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Component} & \textbf{Configuration used} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{2}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+LLM & OpenAI \texttt{gpt-4o-mini}; the provider returned \texttt{gpt-4o-mini-2024-07-18} for the reported runs. The application reads \texttt{OPEN\_MODEL}, defaulting to \texttt{gpt-4o-mini}. \\
+Generation & Temperature 0.1 and structured output; evaluation calls use up to 2 retries and a 90-second timeout. No explicit \texttt{max\_tokens}, \texttt{top\_p}, or seed is set. \\
+Embedding model & Chroma's local ONNX default embedding function, identified as \texttt{all-MiniLM-L6-v2}; output vectors have 384 dimensions and a 256-token input limit. \\
+Software versions & Python 3.12.0; ChromaDB 1.5.9, LangChain OpenAI 1.6.3, OpenAI 3.17.0, and ONNX Runtime 1.30.0. \\
+Knowledge corpus & 57 curated security-guidance documents in the reported full-dataset collection; knowledge-base version \texttt{2026-11-17-r3}. \\
+Chunking & Each JSONL record's \texttt{content} is embedded as one document. There is no additional text splitter, fixed chunk size, or chunk overlap. Inputs exceeding 256 tokens are truncated, not split into additional vectors. \\
+Vector retrieval & ChromaDB collection \texttt{trusted\_security\_knowledge\_v1}; retrieval uses top-\emph{k} = 3. Only curated security knowledge is indexed, not evaluation logs or labels. \\
+Vector index & The persisted local collection reports L2 distance and HNSW settings \texttt{ef\_construction=100}, \texttt{max\_neighbors=16}, \texttt{ef\_search=100}, \texttt{num\_threads=8}, \texttt{batch\_size=100}, \texttt{sync\_threshold=1000}, and \texttt{resize\_factor=1.2}. The application does not override these index settings. \\
+Chroma persistence & Persistent local storage; the Docker deployment also uses a persistent volume and exposes the service on port 8000. \\
+Relational database & SQLite stores request samples, separate ground-truth annotations, experiment runs, predictions, and database metadata. Its schema keeps model inputs separate from labels. \\
+\end{longtable}
+}
 
-The secure-prompt versions referenced above are documented in
-Appendix~\ref{appendix-secure-prompt-versions}. The appendix summarizes
-the recorded content of versions v2 and v4 and reproduces the available
-version-v5 prompt text.
+The full-dataset results in Chapter~\ref{experimental-evaluation} use the
+settings in Table~\ref{tab:database-model-configuration}. C3 used prompt
+v2/examples v1; C4 used prompt v4/examples v2, URL decoding, and
+instruction removal on 240 secure-route records. These results describe
+the evaluation run, not a production deployment.
+
+ModSec-WP evaluated C1--C4 on 800 pairs (3{,}200 responses); reported
+metrics cover 600 records after excluding 200 \texttt{bruteforce}
+records. C3/C4 used prompt v5/examples v2, with detector routing and
+sanitization in C4. Since the pilot informed v5, this is not an
+independent holdout; run manifests retain prompt, dataset, knowledge-base,
+and runner hashes. Prompt versions are summarized in
+Appendix~\ref{appendix-secure-prompt-versions}.
 
 \section{Ethical and Security
 Considerations}\label{ethical-and-security-considerations}

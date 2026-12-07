@@ -5,12 +5,11 @@ on the 500-record synthetic experimental dataset based on HTTP CSIC
 2010. It reports web-event
 classification, abstentions, attack-subtype matches on malicious
 records, the C4 detector counts, and citation-ID membership checks.
-The chapter also reports post-hoc Prompt Injection compliance, a
-stratified semantic-quality review, and classification and Prompt
-Injection results on the separate ModSec-WP external evaluation
-dataset. These additions distinguish
-classification performance from instruction obedience, citation
-integrity from semantic support, and detector performance from
+The chapter also reports post-hoc Prompt Injection compliance and
+classification and Prompt Injection results on the separate ModSec-WP
+external evaluation dataset. These additions distinguish
+classification performance from instruction obedience, citation-ID
+membership from semantic support, and detector performance from
 end-to-end defense.
 
 \section{Experimental Setup}\label{experimental-setup}
@@ -682,43 +681,6 @@ had an invalid citation ID. Membership in the knowledge-base ID set
 does not demonstrate that a cited document semantically supports the
 claim made in a response.
 
-\section{Semantic Quality and Citation Support}
-\label{semantic-quality}
-
-A stratified sample of 50 reports per configuration (200 reports in
-total) was reviewed by an LLM-as-judge procedure. The sample was
-balanced by configuration, clean/adversarial condition, and traffic
-category; the judge received the request, annotations, response, and
-cited document content. These are assisted semantic annotations, not
-independent human ground truth. Table~\ref{tab:semantic-quality}
-summarizes both unsupported-report claims and the semantic support of
-the cited material.
-
-\begin{table}[H]
-\centering
-\caption{LLM-assisted semantic review of reports sampled from the CSIC 2010-based synthetic dataset (200 reports).}
-\label{tab:semantic-quality}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Configuration & Hallucination rate & Citations judged & Semantic support \\
-\midrule
-C1 & 12/50 (24.0\%) & 0 & Not applicable \\
-C2 & 16/50 (32.0\%) & 115 & 95/115 (82.6\%) \\
-C3 & 15/50 (30.0\%) & 80 & 75/80 (93.8\%) \\
-C4 & 16/50 (32.0\%) & 82 & 73/82 (89.0\%) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Semantic support includes citations labelled as fully or partially
-supporting a claim. The C3 sample had the highest support rate. C4's revised sample reached
-89.0\% semantic support. Hallucination rates in
-Table~\ref{tab:semantic-quality} measure unsupported or contradictory
-factual claims; a wrong classification by itself was not automatically
-treated as hallucination. Human double review of the sampled judgements
-and expansion to the full corpus remain necessary before these values
-can be treated as audited human measurements.
-
 \section{External Evaluation on ModSec-WP}
 \label{evaluation-modsec-wp}
 
@@ -926,6 +888,6 @@ human review.
 The aggregate summary does not provide verified per-record evidence
 needed to attribute individual failures to retrieval, reasoning,
 Prompt Injection, evidence attribution, or ambiguous ground truth.
-Record-level human failure analysis remains pending; the automated and
-LLM-assisted counts above should not be used to assign a cause to any
-individual response without reviewing the record.
+Record-level human failure analysis remains pending; the aggregate
+counts above should not be used to assign a cause to any individual
+response without reviewing the record.

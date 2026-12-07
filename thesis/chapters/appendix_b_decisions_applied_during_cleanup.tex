@@ -1,0 +1,46 @@
+\chapter{Decisions Applied During
+Cleanup}\label{decisions-applied-during-cleanup}
+
+The following decisions were applied when reorganizing the raw draft:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Web application logs remain the only operational scope.}
+\item
+  \textbf{SOC, SIEM, SOAR, firewall, EDR, and IDS discussion is excluded
+  from the experimental scope.}
+\item
+  \textbf{Four malicious web-attack types are retained:} SQL Injection,
+  XSS, Path Traversal, and Brute Force Login.
+\item
+  \textbf{Benign is retained as the fifth dataset category but is
+  not counted as an attack type.}
+\item
+  \textbf{Suspicious File Upload is removed from the experimental
+  dataset unless explicitly re-approved later.}
+\item
+  \textbf{An earlier draft used C1--C3; the current methodology uses
+  C1--C4.}
+\item
+  \textbf{C3 applies the secure prompt; C4 adds detector-based routing
+  and evidence control.}
+\item
+  \textbf{The five Prompt Injection operational variants are retained.}
+\item
+  \textbf{Planning notes and repository-management instructions are
+  moved out of the academic narrative.}
+\item
+  \textbf{Theory and implementation are separated:} Chapter 2 explains
+  existing concepts; Chapters 4 and 5 explain the system built in this
+  thesis.
+\item
+  \textbf{No experimental results are invented.} Tables are prepared
+  with \passthrough{\lstinline!TBD!} placeholders.
+\item
+  \textbf{Literature claims that require bibliographic support are
+  marked for citation verification rather than assigned fabricated
+  references.}
+\end{enumerate}
+

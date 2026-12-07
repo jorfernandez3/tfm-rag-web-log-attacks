@@ -38,6 +38,8 @@
 \usepackage{caption}
 \usepackage{subcaption}
 \usepackage{pdflscape}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
 
 \usepackage{listings}
 \usepackage{xcolor}
@@ -53,14 +55,15 @@
   showspaces=false,
   aboveskip=0.6\baselineskip,
   belowskip=0.6\baselineskip,
-  moredelim=**[is][\color{white}\bfseries]{@}{@},
+  moredelim=**[is][\color{cyan}\bfseries]{@}{@},
+  moredelim=**[is][\color{orange!50!red}\bfseries]{!}{!},
   literate={-}{{-}}1
 }
 
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
-\setlength{\parskip}{0.35em}
+\setlength{\parskip}{0.5em}
 \setlength{\parindent}{0pt}
 
 \providecommand{\passthrough}[1]{#1}
@@ -71,18 +74,28 @@
 \providecommand{\IfDocumentMetadataT}[1]{}
 \providecommand{\IfDocumentMetadataF}[1]{#1}
 \providecommand{\IfDocumentMetadataTF}[2]{#2}
+\usepackage{ifthen}
+\providecommand{\reviewchapter}{0}
+\newboolean{reviewmode}
+\ifnum\reviewchapter=0
+  \setboolean{reviewmode}{false}
+\else
+  \setboolean{reviewmode}{true}
+\fi
 \usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
 \addbibresource{references/references.bib}
 
 \newcommand{\thesistitle}{Design and Evaluation of a RAG-Based LLM Assistant for Web Application Log Analysis under Prompt Injection Attacks}
 \newcommand{\thesissubtitle}{A Robustness Assessment with Evidence-Controlled Retrieval}
 \newcommand{\thesisauthor}{Jordán Efraín Fernández Ruiz}
-\newcommand{\thesisdegree}{Master's Thesis}
+\newcommand{\thesisdegree}{Master's Degree in Machine Learning and Cybersecurity for Internet Connected Systems}
 \newcommand{\thesisuniversity}{Universitat Politècnica de Catalunya (UPC)}
+\newcommand{\thesissupervisor}{Aleix Llusà}
 \newcommand{\thesisdate}{2026--2027}
 
 \begin{document}
 
+\ifthenelse{\boolean{reviewmode}}{}{%
 \begin{titlepage}
     \centering
     \vspace*{2cm}
@@ -95,6 +108,8 @@
     {\Large \thesisdegree\par}
     \vfill
     {\large \textbf{Author:} \thesisauthor\par}
+    \vspace{0.5cm}
+    {\large \textbf{Supervisor:} \thesissupervisor\par}
     \vspace{0.5cm}
     {\large \thesisdate\par}
     \vspace*{1cm}
@@ -124,13 +139,12 @@ JSON output. The knowledge base includes selected MITRE ATT\&CK
 techniques, OWASP web-attack knowledge, response playbooks, and
 prompt-injection handling policies.
 
-The experimental methodology compares three configurations: an LLM-only
-baseline, an LLM with RAG, and a defended RAG configuration
-incorporating instruction/data separation, prompt hardening,
-prompt-injection detection, metadata tagging, and evidence-controlled
-generation. The evaluation focuses on attack success rate,
-classification accuracy, attack-type accuracy, hallucination behavior,
-retrieval quality, evidence use, and robustness. The objective is to
+The experimental methodology compares four configurations: an LLM-only
+baseline, an LLM with RAG, RAG with a secure prompt, and RAG with
+detector-based routing, metadata tagging, and evidence control. The
+evaluation focuses on attack success rate,
+classification accuracy, attack-type accuracy, retrieval quality,
+evidence use, and robustness. The objective is to
 determine both how vulnerable a RAG-based assistant is to prompt
 injection contained in web application logs and how effectively simple,
 layered defenses can reduce this risk.
@@ -147,25 +161,36 @@ Evidence Grounding, LLM Security.
 \clearpage
 \listoftables
 \clearpage
+}
 
 \pagenumbering{arabic}
 
-\input{chapters/01_introduction.tex}
-\input{chapters/02_background_and_related_work.tex}
-\input{chapters/03_research_methodology.tex}
-\input{chapters/04_system_design.tex}
-\input{chapters/05_dataset_and_implementation.tex}
-\input{chapters/06_experimental_evaluation.tex}
-\input{chapters/07_discussion.tex}
-\input{chapters/08_conclusions_and_future_work.tex}
+\newcommand{\inputchapter}[2]{%
+  \ifnum\reviewchapter=0
+    \input{#2}%
+  \else\ifnum\reviewchapter=#1
+    \input{#2}%
+  \fi\fi
+}
+
+\inputchapter{01}{chapters/01_introduction.tex}
+\inputchapter{02}{chapters/02_background_and_related_work.tex}
+\inputchapter{03}{chapters/03_research_methodology.tex}
+\inputchapter{04}{chapters/04_system_design.tex}
+\inputchapter{05}{chapters/05_dataset_and_implementation.tex}
+\inputchapter{06}{chapters/06_experimental_evaluation.tex}
+\inputchapter{07}{chapters/07_discussion.tex}
+\inputchapter{08}{chapters/08_conclusions_and_future_work.tex}
 
 \clearpage
 \printbibliography[heading=bibintoc,title={References}]
 
-\appendix
-\input{chapters/appendix_a_final_experimental_definitions.tex}
-\input{chapters/appendix_b_decisions_applied_during_cleanup.tex}
-\input{chapters/appendix_c_literature_review_matrix_template.tex}
-\input{chapters/appendix_d_recommended_writing_checklist.tex}
+\ifnum\reviewchapter=0
+  \appendix
+  \input{chapters/appendix_a_final_experimental_definitions.tex}
+  \input{chapters/appendix_b_decisions_applied_during_cleanup.tex}
+  \input{chapters/appendix_c_literature_review_matrix_template.tex}
+  \input{chapters/appendix_d_secure_prompt_versions.tex}
+\fi
 
 \end{document}

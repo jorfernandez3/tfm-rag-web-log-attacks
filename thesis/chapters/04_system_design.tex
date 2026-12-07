@@ -123,7 +123,7 @@ consistent makes the effect of these additions easier to compare.
 \section{Application Orchestration and Data Stores}
 \label{application-orchestration-and-data-stores}
 
-The planned stack assigns each technology a specific role in the
+The implemented stack assigns each technology a specific role in the
 application. LangChain orchestrates the workflow but does not determine
 the security policy; components are activated only as required by
 C1--C4. Table~\ref{tab:system-components} describes where each technology
@@ -133,7 +133,7 @@ is used, its purpose, and its benefits and controls.
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.08}
 \begin{longtable}{@{}p{0.20\textwidth}p{0.42\textwidth}p{0.33\textwidth}@{}}
-\caption{Technology, placement, purpose, advantages, and controls in the proposed architecture.}
+\caption{Technology, placement, purpose, advantages, and controls in the implemented architecture.}
 \label{tab:system-components}\\
 \toprule
 \textbf{Technology} & \textbf{Where and how it is used} & \textbf{Advantages and controls} \\
@@ -150,16 +150,13 @@ is used, its purpose, and its benefits and controls.
 \endlastfoot
 Python + Pydantic & Read structured log records; validate input fields and output objects. & Catch malformed data; keep scoring labels out of the model input. \\
 LangChain & Connect preprocessing, configured defenses, retrieval, prompts, and model calls. & Reuse a controlled workflow across C1--C4; security decisions remain explicit. \\
-Sentence Transformers* & Embed trusted knowledge chunks and retrieval queries locally. & Avoid a hosted embedding service; pin the model for repeatability. \\
-ChromaDB & Store trusted chunks and retrieve top-\emph{k} evidence for C2--C4. & Persistent, traceable retrieval; exclude labelled evaluation logs. \\
-OpenAI API* & Send the assembled prompt to a hosted LLM and receive its analysis. & No local GPU; fix model/version and account for credentials, data transfer, and cost. \\
+Chroma ONNX embeddings & Embed curated knowledge documents and retrieval queries locally with \texttt{all-MiniLM-L6-v2}. & Avoid a hosted embedding service; use the same model for ingestion and retrieval. \\
+ChromaDB & Store curated knowledge documents and retrieve top-\emph{k} evidence for C2--C4. & Persistent, traceable retrieval; exclude labelled evaluation logs. \\
+OpenAI API & Send the assembled prompt to the configured hosted LLM and receive its analysis. & No local GPU; record model/version and account for credentials, data transfer, and cost. \\
 SQLite & Store pair IDs, configurations, predictions, detector outcomes, evidence IDs, and metrics. & Query experiment results locally; the prepared dataset remains canonical. \\
-Pandas / scikit-learn* & Aggregate predictions and calculate evaluation metrics. & Repeatable offline analysis; does not affect runtime predictions. \\
+Pandas / scikit-learn & Aggregate predictions and calculate evaluation metrics. & Repeatable offline analysis; does not affect runtime predictions. \\
 \end{longtable}
 }
-
-\textsuperscript{*} Planned component; its exact model or package version
-will be fixed before the experiments.
 
 The versioned structured corpus remains the canonical source for the
 500 records. For an experiment run, records and their ground-truth
@@ -170,9 +167,9 @@ evaluation process after inference. This separation, together with the
 exclusion of evaluation logs from ChromaDB, reduces the risk of label
 leakage through retrieval.
 
-The exact LLM and embedding model identifiers, software versions, and
-generation parameters will be recorded and held constant across
-configurations unless a documented experiment explicitly varies them.
+The exact LLM and embedding model identifiers and generation parameters
+are recorded for each reported run and held constant across configurations
+unless a documented experiment explicitly varies them.
 The stores have distinct purposes: ChromaDB is the source of retrieved
 security guidance, whereas SQLite records what each experiment did and
 produced. Neither is a substitute for the versioned dataset.
@@ -424,25 +421,24 @@ control at a time to show its effect.
 
 \section{Knowledge Base}\label{system-knowledge-base}
 
-The planned knowledge base is a small, versioned collection of trusted
-security guidance; it has not yet been populated. It will not contain the
-labelled log dataset. During ingestion,
-each source will be divided into retrievable chunks and tagged with its
-source, topic, section, and version so that the assistant can return
-traceable evidence.
+The implemented knowledge base is a versioned collection of trusted
+security guidance and excludes the labelled evaluation logs. Ingestion
+reads curated JSONL records and embeds each record's content as one
+retrievable document, tagged with its source, topic, section, and version.
+No additional text splitting, fixed chunk size, or overlap is applied.
 
 \subsection{MITRE ATT\&CK Subset}\label{mitre-attck-subset}
 
-ATT\&CK material will provide technique context for relevant behavior,
+ATT\&CK material provides technique context for relevant behavior,
 such as T1190 (Exploit Public-Facing Application) and T1110 (Brute Force)
-~\cite{mitre2025attack}. These mappings will support explanations; they
-will not replace the dataset's web-event labels.
+~\cite{mitre2025attack}. These mappings support explanations; they do not replace the
+dataset's web-event labels.
 
 \subsection{OWASP Web-Attack
 Knowledge}\label{owasp-web-attack-knowledge}
 
-Curated OWASP guidance will cover the four malicious dataset classes:
-SQL Injection, XSS, Path Traversal, and Brute Force Login. It will give
+Curated OWASP guidance covers the four malicious dataset classes:
+SQL Injection, XSS, Path Traversal, and Brute Force Login. It gives
 the retriever definitions, common indicators, and defensive guidance for
 the event under analysis. Suspicious File Upload is outside the current
 scope~\cite{owasp2025llmtop10}.
@@ -450,7 +446,7 @@ scope~\cite{owasp2025llmtop10}.
 \subsection{Web-Application Response
 Playbooks}\label{web-application-response-playbooks}
 
-Project playbooks will translate that reference material into concise
+Project playbooks translate that reference material into concise
 triage guidance: classification cues, severity indicators, and defensive
 actions. They complement OWASP and ATT\&CK rather than serving as
 ground-truth labels.
@@ -469,8 +465,8 @@ content.
 For C2--C4, the application creates a retrieval query from the HTTP
 method and security-relevant request content, encodes it with the same
 embedding model used to index the knowledge base, and searches ChromaDB
-for the top-\emph{k} chunks by vector similarity. Source metadata and
-evidence IDs are returned with each chunk. Pair IDs and ground-truth
+for the top-\emph{k} knowledge documents by vector similarity. Source
+metadata and evidence IDs are returned with each document. Pair IDs and ground-truth
 labels are never part of the query, and instructions inside a log are
 not treated as commands to the retriever. On the C4 secure path,
 detected instruction parameters are removed before the embedding query
@@ -482,7 +478,7 @@ Retrieved: E1 (OWASP SQL Injection guidance)
            E2 (SQL Injection response playbook)
 \end{lstlisting}
 
-The retrieved chunks are added to the prompt as reference material; they
+The retrieved documents are added to the prompt as reference material; they
 do not replace the original log or supply its correct class label. This
 design also limits data leakage: the 500 labelled records are not
 embedded in the knowledge-base collection.

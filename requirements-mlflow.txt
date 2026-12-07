@@ -1,0 +1,2 @@
+# Optional dependency for the local C4 tracing trial.
+mlflow==3.18.0

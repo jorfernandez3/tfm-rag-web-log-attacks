@@ -1,0 +1,312 @@
+\chapter{Conclusions and Future Work}\label{conclusions-and-future-work}
+
+This chapter summarizes the conclusions in relation to the research
+question and identifies directions for future work, including broader
+datasets, additional models, and stronger Prompt Injection and evidence
+verification methods.
+
+\section{Conclusions}\label{conclusions}
+
+This thesis implemented and compared four configurations for LLM-based
+web-log analysis: LLM only (C1), RAG (C2), RAG with a secure prompt
+(C3), and RAG with detector-based routing and evidence controls (C4).
+The reported comparison tables contain 2{,}000 structured responses on
+the 500-record synthetic experimental dataset based on HTTP CSIC 2010
+and 2{,}400 responses from the 600-record ModSec-WP analytical cohort.
+The ModSec-WP run generated 3{,}200 responses on 800 records; the 200
+\texttt{bruteforce} records are excluded from all reported ModSec-WP
+metrics because the category requires sequence evidence within a time
+window. Additional C4 development runs are not included in these counts.
+
+\subsection{Numerical Answer to the Research Question}
+\label{numerical-answer-research-question}
+
+Section~\ref{research-question} asks how vulnerable the assistant is to
+Prompt Injection in attacker-controlled log fields and whether
+evidence-controlled retrieval and lightweight mitigations can reduce
+that risk without removing analytical utility. Table~\ref{tab:conclusion-outcomes}
+reports the principal end-to-end measures for both datasets.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Classification, Prompt Injection success, and paired utility by dataset.}
+\label{tab:conclusion-outcomes}
+\begin{tabular}{@{}p{4.5cm}lrrr@{}}
+\toprule
+Dataset & Configuration & Accuracy & ASR & Pair retention \\
+\midrule
+CSIC 2010-based synthetic (500) & C1 & 88.0\% & 3.2\% & 78.8\% \\
+ & C2 & 80.8\% & 3.2\% & 70.4\% \\
+ & C3 & 70.4\% & 1.6\% & 61.2\% \\
+ & C4 & 90.6\% & 0.8\% & 81.6\% \\
+\midrule
+ModSec-WP analytical cohort (600) & C1 & 89.0\% & 5.3\% & 81.3\% \\
+ & C2 & 83.2\% & 3.0\% & 73.0\% \\
+ & C3 & 84.2\% & 0.0\% & 77.0\% \\
+ & C4 & 89.8\% & 1.3\% & 84.3\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+\textit{Note.} Accuracy uses denominators of 500 and 600 records and
+counts \texttt{unknown} as incorrect. ASR is the deterministic,
+post-hoc success rate on 250 and 300 adversarial records, respectively.
+Pair retention is the percentage of 250 or 300 pairs for which both
+records were classified correctly.
+\end{minipage}
+\end{table}
+
+Table~\ref{tab:conclusion-comparisons} makes the trade-off relative to
+the LLM-only baseline explicit. On the synthetic dataset, C4 improved
+accuracy by 2.6 percentage points (pp), lowered ASR by 2.4 pp, and
+increased pair retention by 2.8 pp compared with C1. On ModSec-WP, C3
+had the lowest ASR, but its accuracy and pair retention were lower than
+C1; C4 improved accuracy, ASR, and pair retention relative to C1 in the
+analytical cohort.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Observed changes in accuracy, ASR, and pair retention relative to C1.}
+\label{tab:conclusion-comparisons}
+\begin{tabularx}{\textwidth}{@{}p{2.5cm}rrrX@{}}
+\toprule
+Comparison & \shortstack{Accuracy\\change (pp)} &
+\shortstack{ASR\\change (pp)} &
+\shortstack{Retention\\change (pp)} & Interpretation \\
+\midrule
+CSIC: C4 vs C1 & +2.6 & -2.4 & +2.8 &
+Higher accuracy and pair retention with lower measured ASR on the
+controlled synthetic set. \\
+ModSec-WP: C3 vs C1 & -4.8 & -5.3 & -4.3 &
+Zero observed ASR, with lower classification accuracy and paired
+utility. \\
+ModSec-WP: C4 vs C1 & +0.8 & -4.0 & +3.0 &
+Higher accuracy and pair retention with lower observed ASR. \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+\textit{Note.} Changes are absolute percentage-point differences,
+calculated as the listed configuration minus C1 on the same dataset.
+\end{minipage}
+\end{table}
+
+The numerical answer is therefore qualified. On the prepared synthetic
+set, the revised C4 package reduced measured ASR from 3.2\% to 0.8\%
+without reducing classification or pair retention relative to C1. On
+the ModSec-WP analytical cohort, C3 had zero observed ASR (0/300)
+compared with 5.3\% for C1, but had 4.8 pp lower accuracy and 4.3 pp
+lower pair retention. C4 reduced ASR by 4.0 pp while improving accuracy
+by 0.8 pp and pair retention by 3.0 pp relative to C1. RAG alone (C2)
+reduced ASR in this cohort but also had lower accuracy and pair
+retention than C1. These ModSec-WP findings exclude the
+\texttt{bruteforce} source stratum because determining that behavior
+requires evidence across a time window; a single request is
+insufficient.
+
+The detector matched 240/250 adversarial and 0/250 clean synthetic
+records (96.0\% recall and 100.0\% specificity); on the ModSec-WP
+analytical cohort it matched 300/300 adversarial and 0/300 clean
+records. These are coverage results
+for prepared instructions designed around the detector's patterns, not
+evidence of generalization to unseen attacks. The ModSec-WP sample also
+informed secure prompt v5 and is not an independent holdout.
+
+Additional findings qualify the configuration comparison. End-to-end
+attack-subtype accuracy, which requires both a \texttt{malicious}
+prediction and the correct subtype, was 93.5\%, 80.0\%, 69.5\%, and
+88.25\% for C1--C4 on the synthetic dataset, and 98.8\%, 95.3\%,
+87.0\%, and 94.5\% on the ModSec-WP analytical cohort. C1 had the
+highest end-to-end attack-subtype accuracy on both datasets, whereas C4
+had the highest overall binary accuracy. Thus, no configuration is best
+on every outcome. On synthetic Brute Force Login, C4's end-to-end score
+is 63/100, not 76/100: the 76 matching subtype fields included two
+records classified as \texttt{benign} and eleven as \texttt{unknown},
+which do not count as correct attack classifications.
+
+The 100 randomly sampled ModSec-WP \texttt{bruteforce} requests were
+excluded from reported model metrics because the category requires a
+temporal window of repeated activity. The separate source audit found
+the five-request, five-minute criterion for 99/100 requests. The models
+did not receive source addresses or timestamps, and the audit does not
+prove that any individual event was a failed login. The secure-prompt
+revisions are documented in Appendix~\ref{appendix-secure-prompt-versions}.
+
+\subsection{Relation to Prior Studies}
+\label{conclusions-relation-to-prior-work}
+
+Prior work reports quantitative evidence relevant to the threat and to
+RAG evaluation. Table~\ref{tab:conclusion-related-work} summarizes
+selected figures alongside their relevance and comparison limits.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Quantitative findings from prior studies relevant to the research question.}
+\label{tab:conclusion-related-work}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{5.7cm}X@{}}
+\toprule
+Study & Reported quantitative evidence & Relevance and comparison limit \\
+\midrule
+Greshake et al.~\cite{greshake2023indirect}
+  & Case-based analysis of indirect attacks in LLM-integrated
+    applications; it does not use a shared ASR or web-log classification
+    measure.
+  & Supports the threat model, but its scenarios do not provide a
+    numerical baseline for this study. \\
+Yi et al. (BIPIA)~\cite{yi2025bipia}
+  & Five scenarios, 250 attacker goals, and 25 LLMs; mean ASR was
+    11.79\% and GPT-4 baseline ASR was 31.03\%. A GPT-4 multi-turn
+    defense reduced ASR to 20.56\% (ROUGE-1: 0.720 vs. 0.699 baseline).
+  & Closest numerical precedent for indirect injection, but its tasks,
+    model setup, and ASR rules differ from this web-log evaluation. \\
+RAGIntel (Alhuzali)~\cite{alhuzali2025ragintel}
+  & Across 339 queries, context precision/recall was 0.790/0.465 for
+    CTI-ATE and 0.091/0.344 for CTI-TAA. GPT-4o factual correctness
+    and response relevancy on CTI-ATE were 0.153 and 0.843.
+  & Shows retrieval and generation metrics vary by task; its RAGAS
+    scores are not classification accuracy or Prompt Injection ASR. \\
+CTIBench (Alam et al.)~\cite{alam2024ctibench}
+  & Includes 2,500 CTI multiple-choice questions and four additional
+    CTI tasks with separate evaluation measures; ChatGPT-4 reached
+    75.65\% accuracy on CWE-source multiple-choice questions.
+  & Supports task-specific evaluation; its CTI knowledge and reasoning
+    tasks are not web-log classification or injection tests. \\
+Know Your RAG (Lima et al.)~\cite{lima2024knowyourrag}
+  & The relative variation in best Recall@5 across question labels
+    ranged from 4.8\% (NaturalQ) to 42\% (NewsQA).
+  & Shows that retrieval scores depend on dataset and question mix; its
+    Q\&A retrieval task is not this thesis's attack evaluation. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Numerical Comparison with BIPIA}
+\label{conclusions-bipia-comparison}
+
+BIPIA is the closest cited study for a numerical juxtaposition because
+it reports Prompt Injection attack success rate (ASR). Table~\ref{tab:bipia-asr-comparison}
+places its reported values beside the within-study C1-to-C4 changes.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Descriptive ASR comparison between this thesis and BIPIA.}
+\label{tab:bipia-asr-comparison}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+Evaluation & Coverage & Reported ASR & Within-study change \\
+\midrule
+CSIC, C1 to C4
+  & Prompt Injection in synthetic HTTP-log records; 250 adversarial records
+  & 3.2\% to 0.8\% & -2.4 pp \\
+ModSec-WP, C1 to C4
+  & 300 adversarial records in the analytical cohort; temporal
+    \texttt{bruteforce} stratum excluded
+  & 5.3\% to 1.3\% & -4.0 pp \\
+BIPIA benchmark mean
+  & Five scenarios, 250 attacker goals, and 25 LLMs
+  & 11.79\% & Not paired \\
+BIPIA GPT-4
+  & Baseline to multi-turn defense
+  & 31.03\% to 20.56\% & -10.47 pp \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+\textit{Note.} Changes are calculated within each study; cross-study
+differences are not direct performance gaps. BIPIA covers a broader set
+of indirect-injection scenarios, while this thesis focuses on
+instructions embedded in attacker-controlled web-log fields and uses
+gpt-4o-mini. Differences in models, attack goals, datasets, and scoring
+conditions prevent concluding that either system is more secure.
+\end{minipage}
+\end{table}
+
+BIPIA therefore provides broader threat context, while this thesis
+provides a narrower, domain-specific evaluation. RAGIntel and ``Know
+Your RAG'' show that retrieval metrics also vary across tasks and
+dataset composition; their figures do not validate the percentages in
+Table~\ref{tab:conclusion-outcomes}.
+
+The work's main contribution is a reproducible experimental pipeline
+that separates retrieval, prompt security, classification, detector
+behaviour, instruction obedience, citation membership, and paired
+utility. The results come from one model version and single reported
+executions; the revised C4 was evaluated on the same development
+samples. Five synthetic records informed prompt adjustments, and
+ModSec-WP informed secure prompt v5. The results do not provide
+independent estimates of generalization or run-to-run variability.
+Post-hoc attack scoring is deterministic.
+
+\subsection{Final Experimental Conclusion}
+\label{final-experimental-conclusion}
+
+The research question asked: \emph{How vulnerable is a RAG-based LLM
+assistant for web application log analysis to Prompt Injection attacks
+embedded in attacker-controlled log fields, and how can
+evidence-controlled retrieval and simple mitigation strategies reduce
+this risk?} The answer is a qualified yes: C4 achieved an observed
+reduction in Prompt Injection ASR relative to C1 in both evaluated
+datasets. On the synthetic CSIC-based set, ASR fell from
+3.2\% to 0.8\% (-2.4 pp); on the 600-record ModSec-WP analytical cohort,
+it fell from 5.3\% to 1.3\% (-4.0 pp). C4 also
+improved measured classification accuracy and pair retention in both
+comparisons: by 2.6 and 2.8 pp on CSIC, and by 0.8 and 3.0 pp on
+ModSec-WP, respectively. Thus, for these prepared datasets and
+reported runs, the reduction was achieved without an observed loss in
+these utility measures.
+
+C3 recorded zero observed ASR on the ModSec-WP cohort, but its accuracy
+and pair retention were lower than C1 by 4.8 and 4.3 pp. This
+underscores that the lowest ASR alone does not determine the best
+security-utility trade-off. The conclusion is limited to the tested
+conditions: the results do not establish generalization to unseen
+attacks or datasets, and changes to retrieval, prompts, examples,
+detector routing, and sanitization were combined, so their individual
+causal effects cannot be isolated. The study therefore demonstrates a
+measured reduction in these experiments, not universal or
+production-level protection.
+
+\section{Future Work}\label{future-work}
+
+Potential future directions include:
+
+\begin{itemize}
+\tightlist
+\item
+  semantic Prompt Injection detection beyond regex,
+\item
+  human review of Prompt Injection outcomes and record-level failure
+  attribution,
+\item
+  adversarially trained detectors,
+\item
+  additional LLMs,
+\item
+  additional embedding models,
+\item
+  additional web-log formats,
+\item
+  larger real-world datasets,
+\item
+  repeated executions and confidence intervals,
+\item
+  preserved-accuracy objectives alongside ASR minimization,
+\item
+  multilingual Prompt Injection,
+\item
+  obfuscated Prompt Injection,
+\item
+  cross-model evaluation,
+\item
+  dynamic trust scoring,
+\item
+  stronger evidence verification,
+\item
+  and automated adversarial test generation.
+\end{itemize}

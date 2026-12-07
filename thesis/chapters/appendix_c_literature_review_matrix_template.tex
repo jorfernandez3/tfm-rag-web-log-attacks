@@ -1,0 +1,54 @@
+\chapter{Literature Review Matrix}\label{literature-review-matrix}
+
+\begin{landscape}
+\footnotesize
+\begin{longtable}{@{}
+  >{\raggedright\arraybackslash}p{0.12\textwidth}
+  >{\raggedleft\arraybackslash}p{0.045\textwidth}
+  >{\raggedright\arraybackslash}p{0.11\textwidth}
+  >{\raggedright\arraybackslash}p{0.08\textwidth}
+  >{\raggedright\arraybackslash}p{0.08\textwidth}
+  >{\raggedright\arraybackslash}p{0.08\textwidth}
+  >{\raggedright\arraybackslash}p{0.10\textwidth}
+  >{\raggedright\arraybackslash}p{0.10\textwidth}
+  >{\raggedright\arraybackslash}p{0.10\textwidth}
+  >{\raggedright\arraybackslash}p{0.10\textwidth}
+  >{\raggedright\arraybackslash}p{0.085\textwidth}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Paper
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Year
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Problem
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Domain
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+RAG
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Prompt Injection
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Metrics
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Main Result
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Limitations
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Relevance to Thesis
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Tellache et al.~\cite{tellache2025incident} & 2025 & Autonomous incident response from heterogeneous CTI. & Cyber threat intelligence and incident response. & Yes; vector search plus external CTI queries. & No direct evaluation. & Real-world and simulated alerts. & Relevance, context relevance, groundedness, expert assessment. & Improved contextualization and response efficiency. & Requires incident-response workflow and external CTI access. & Context for CTI grounding; not a core implementation paper. \\
+Alam et al. (CTIBench)~\cite{alam2024ctibench} & 2024 & Lack of applied benchmarks for LLM-based CTI. & Cyber threat intelligence. & No; benchmark for LLM capabilities. & No direct evaluation. & CTIMCQ, CTI-RCM, CTI-VSP, CTI-ATE, and CTI-TAA tasks. & Task accuracy across knowledge and reasoning tasks. & Provides a broad CTI evaluation suite and public data. & Focuses on CTI tasks rather than web-log Prompt Injection. & Basis for ground truth and task-specific metrics. \\
+Kurniawan et al. (CyKG-RAG)~\cite{kurniawan2024cykgrag} & 2024 & RAG lacks explicit cybersecurity relations and semantics. & Cybersecurity knowledge graphs. & Yes; graph-enhanced RAG. & No direct evaluation. & Real-world cybersecurity use cases. & Detection and analysis effectiveness. & Shows the value of structured relations in cyber retrieval. & Knowledge-graph construction increases system complexity. & Justifies curated structured evidence without requiring a graph. \\
+Lima et al. (Know Your RAG)~\cite{lima2024knowyourrag} & 2024 & RAG evaluation datasets may be unbalanced or unrepresentative. & RAG evaluation methodology. & Yes; evaluates retrieval-oriented datasets. & No; general RAG evaluation. & Context--query--answer datasets with four question classes. & Retrieval performance by dataset class and generation strategy. & Dataset composition strongly affects measured RAG performance. & Not specific to cybersecurity or adversarial logs. & Basis for balanced clean/adversarial evaluation design. \\
+Alhuzali (RAGIntel)~\cite{alhuzali2025ragintel} & 2025 & Hallucination and outdated knowledge in CTI investigation. & Cyber threat intelligence and attack investigation. & Yes; MITRE ATT\&CK with hybrid retrieval, reranking, and compression. & No direct evaluation. & 339 attack-investigation queries from benchmarks. & Multiple accuracy and investigation metrics. & Comparable performance to standalone LLMs with domain retrieval. & Does not study attacker-controlled web logs or Prompt Injection. & Primary architecture precedent for the cybersecurity RAG assistant. \\
+\end{longtable}
+
+\normalsize
+\end{landscape}
+

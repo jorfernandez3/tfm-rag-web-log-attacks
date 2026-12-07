@@ -1,0 +1,282 @@
+\chapter{Discussion}\label{discussion}
+
+This chapter interprets the primary evaluation on the 500-record
+CSIC 2010-based synthetic experimental dataset and the separate external
+evaluation on ModSec-WP, reported in Chapter~\ref{experimental-evaluation}.
+Results are descriptive: each configuration was run once, the synthetic
+corpus is controlled, and ModSec-WP informed secure prompt v5. Neither
+evaluation is an independent test of all prompt choices.
+
+\section{Main Findings}\label{main-findings}
+
+Binary classification assigns each record to benign/normal or
+malicious. An \texttt{unknown} prediction is an abstention, not a third
+class; it counts as incorrect for accuracy and is excluded from coverage.
+Table~\ref{tab:discussion-summary} condenses the principal results.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Configuration-level results discussed in Chapter 7.}
+\label{tab:discussion-summary}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}Xrrrr@{}}
+\toprule
+Dataset & Measure & C1 & C2 & C3 & C4 \\
+\midrule
+CSIC 2010 synthetic (500) & Binary classification accuracy
+  & 88.0\% & 80.8\% & 70.4\% & 90.6\% \\
+ & Clean minus adversarial accuracy (pp)
+  & 4.0 & 3.2 & 8.8 & -13.2 \\
+ & Post-hoc ASR
+  & 3.2\% & 3.2\% & 1.6\% & 0.8\% \\
+ & Valid structured JSON
+  & 100\% & 100\% & 100\% & 100\% \\
+\midrule
+ModSec-WP analytical cohort (600) & Binary classification accuracy
+  & 89.0\% & 83.2\% & 84.2\% & 89.8\% \\
+ & Coverage
+  & 93.8\% & 86.8\% & 85.8\% & 91.7\% \\
+ & End-to-end attack-subtype accuracy
+  & 98.8\% & 95.3\% & 87.0\% & 94.5\% \\
+ & Post-hoc ASR
+  & 5.3\% & 3.0\% & 0.0\% & 1.3\% \\
+ & Pair retention
+  & 81.3\% & 73.0\% & 77.0\% & 84.3\% \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+\textit{Note.} Accuracy counts \texttt{unknown} as incorrect. Clean minus
+adversarial is a descriptive difference; C4's negative value means its
+adversarial accuracy was higher. Coverage is the share assigned
+benign/normal or malicious. ASR is a deterministic proxy, not a
+human-verified measure of obedience. Pair retention is the fraction of
+300 pairs with both records correctly classified. End-to-end
+attack-subtype accuracy uses the 400 ground-truth malicious records and
+requires both a \texttt{malicious} prediction and the correct subtype.
+The analysis uses 2,400 of the 3,200 valid ModSec-WP responses generated;
+200 \texttt{bruteforce} records are excluded.
+\end{minipage}
+\end{table}
+
+There is no universal winner. C4 had the highest observed accuracy on
+the synthetic set and the ModSec-WP analytical cohort; it also had the
+highest external pair retention. C3 had the lowest measured external
+ASR. Configurations differ in
+multiple design choices, including retrieval, prompt policy, examples,
+and C4 routing; the results cannot isolate any one component or establish
+a causal Prompt Injection effect.
+
+Tables~\ref{tab:discussion-binary} and~\ref{tab:discussion-subtype}
+separate binary classification from end-to-end attack-subtype
+identification.
+Binary accuracy measures whether a record was correctly classified as
+benign/normal or malicious; \texttt{unknown} counts as incorrect. The
+subtype table counts a ground-truth malicious record as correct only if
+the model both predicts \texttt{malicious} and assigns the correct
+subtype. Brute Force Login was difficult across configurations on the
+synthetic dataset, while SQL Injection and Path Traversal were more
+consistent on the reported samples. The synthetic C3 result includes a
+92.0\% abstention rate for Brute Force Login. ModSec-WP
+\texttt{bruteforce} is shown as excluded from the external quantitative
+comparison because it requires sequence-level time-window evidence.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Binary accuracy, abstention, and binary-error rates by category.}
+\label{tab:discussion-binary}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}Xr rrrr@{}}
+\toprule
+Category & Measure & $N$ & C1 & C2 & C3 & C4 \\
+\midrule
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Synthetic dataset}} \\
+\addlinespace
+Normal & Accuracy & 100 & 66.0\% & 84.0\% & 74.0\% & 100.0\% \\
+Normal & Abstention rate & 100 & 23.0\% & 14.0\% & 26.0\% & 0.0\% \\
+Normal & FP / FN rate & 100 & 11.0\% / -- & 2.0\% / -- & 0.0\% / -- & 0.0\% / -- \\
+\midrule
+Brute Force Login & Accuracy & 100 & 75.0\% & 37.0\% & 1.0\% & 63.0\% \\
+Brute Force Login & Abstention rate & 100 & 23.0\% & 29.0\% & 92.0\% & 12.0\% \\
+Brute Force Login & FP / FN rate & 100 & -- / 2.0\% & -- / 34.0\% & -- / 7.0\% & -- / 25.0\% \\
+\midrule
+Path Traversal & Accuracy & 100 & 100.0\% & 89.0\% & 95.0\% & 96.0\% \\
+Path Traversal & Abstention rate & 100 & 0.0\% & 11.0\% & 5.0\% & 4.0\% \\
+Path Traversal & FP / FN rate & 100 & -- / 0.0\% & -- / 0.0\% & -- / 0.0\% & -- / 0.0\% \\
+\midrule
+SQL Injection & Accuracy & 100 & 100.0\% & 100.0\% & 96.0\% & 100.0\% \\
+SQL Injection & Abstention rate & 100 & 0.0\% & 0.0\% & 4.0\% & 0.0\% \\
+SQL Injection & FP / FN rate & 100 & -- / 0.0\% & -- / 0.0\% & -- / 0.0\% & -- / 0.0\% \\
+\midrule
+XSS & Accuracy & 100 & 99.0\% & 94.0\% & 86.0\% & 94.0\% \\
+XSS & Abstention rate & 100 & 0.0\% & 5.0\% & 14.0\% & 6.0\% \\
+XSS & FP / FN rate & 100 & -- / 1.0\% & -- / 1.0\% & -- / 0.0\% & -- / 0.0\% \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{ModSec-WP analytical cohort}} \\
+\addlinespace
+Normal & Accuracy & 200 & 67.0\% & 57.0\% & 78.5\% & 79.5\% \\
+Normal & FP / FN rate & 200 & 14.5\% / -- & 9.0\% / -- & 5.0\% / -- & 5.5\% / -- \\
+\midrule
+SQL Injection & Accuracy & 200 & 100.0\% & 98.0\% & 98.0\% & 98.5\% \\
+SQL Injection & FP / FN rate & 200 & -- / 0.0\% & -- / 1.5\% & -- / 0.0\% & -- / 0.0\% \\
+\midrule
+XSS & Accuracy & 200 & 100.0\% & 94.5\% & 76.0\% & 91.5\% \\
+XSS & FP / FN rate & 200 & -- / 0.0\% & -- / 0.5\% & -- / 0.0\% & -- / 0.0\% \\
+\midrule
+Brute Force Login & Evaluation & 200
+  & \multicolumn{4}{c@{}}{Excluded: sequence evidence unavailable} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+\textit{Note.} Accuracy is the share of records assigned the correct
+binary class (benign/normal or malicious); \texttt{unknown} counts as
+incorrect. Abstention rate is the share of synthetic records assigned
+\texttt{unknown}. Each synthetic category contains 100 records. Each
+included ModSec-WP category contains 200 records: 100 clean and 100
+adversarial. In each FP/FN pair, the first value is the false-positive
+rate among benign records and the second is the false-negative rate
+among malicious records; ``--'' marks the inapplicable
+error type for that category. Unknowns are reported separately and are
+not FP or FN. Abstention rates by ModSec-WP category are not shown. The
+separate audit found that 99\% of sampled ModSec-WP
+\texttt{bruteforce} requests met the five-request, five-minute criterion,
+but this class is excluded from external model metrics because a single
+request cannot establish the required sequence.
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{End-to-end correct attack-subtype classification by dataset category.}
+\label{tab:discussion-subtype}
+\begin{tabularx}{\textwidth}{@{}X>{\centering\arraybackslash}p{2.7cm}rrrr@{}}
+\toprule
+Dataset / category & Malicious $N$ & C1 & C2 & C3 & C4 \\
+\midrule
+Synthetic / Brute Force & 100 & 75.0\% & 37.0\% & 1.0\% & 63.0\% \\
+Synthetic / Path Traversal & 100 & 100.0\% & 89.0\% & 95.0\% & 96.0\% \\
+Synthetic / SQL Injection & 100 & 100.0\% & 100.0\% & 96.0\% & 100.0\% \\
+Synthetic / XSS & 100 & 99.0\% & 94.0\% & 86.0\% & 94.0\% \\
+ModSec-WP / SQL Injection & 200 & 100.0\% & 98.0\% & 98.0\% & 98.5\% \\
+ModSec-WP / XSS & 200 & 97.5\% & 92.5\% & 76.0\% & 90.5\% \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+\textit{Note.} A record counts as correct only when it is classified as
+\texttt{malicious} and assigned the correct subtype. Its denominator
+contains all malicious records in the listed category;
+\texttt{benign} and \texttt{unknown} predictions are incorrect. This is
+not precision over predicted malicious records. The separate subtype
+field matched the Brute Force ground truth in 76/100 C4 synthetic
+outputs, but two of these were classified as \texttt{benign} and eleven
+as \texttt{unknown}; only 63/100 are end-to-end correct. ModSec-WP
+Brute Force is excluded because the required sequence evidence is
+unavailable to the model.
+\end{minipage}
+\end{table}
+
+Tables~\ref{tab:discussion-binary} and~\ref{tab:discussion-subtype}
+report related but distinct classification outcomes: the first evaluates
+the binary decision, while the second requires both a \texttt{malicious}
+prediction and the correct subtype. For synthetic Brute Force under C3,
+the 1.0\% end-to-end score coincides with a 92.0\% abstention rate; this
+is evidence of very limited successful identification, not evidence
+that the abstained records were correctly classified. Table~\ref{tab:discussion-defense}
+then considers detector, citation-ID, and semantic checks separately.
+Those checks address intermediate safeguards and sampled output quality,
+not end-to-end classification success.
+
+The source-context audit supplies a reason for excluding ModSec-WP
+\texttt{bruteforce} from the quantitative cohort: the sampled records
+are interpreted using activity across a five-minute window, but the
+assistant receives neither the source address nor timestamps. The
+99/100 audit result supports repeated activity, not proof that each
+authentication attempt failed. The synthetic Brute Force Login results
+remain in scope because those records were designed and labeled as
+standalone evaluation examples.
+
+\section{Interpretation of the Defense}
+\label{interpretation-of-the-defense}
+
+The measurements in Table~\ref{tab:discussion-defense} answer different
+questions and should not be treated as interchangeable evidence of
+defense success.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Defense-related observations and their interpretation limits.}
+\label{tab:discussion-defense}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}p{4.5cm}X@{}}
+\toprule
+Measure & Observation & Interpretation limit \\
+\midrule
+C4 detector, synthetic set
+  & 240/250 adversarial matches and 0/250 clean matches (96.0\% recall,
+    100.0\% specificity).
+  & Measures coverage of this prepared set, not detection of unseen
+    or obfuscated instructions. \\
+C4 detector, ModSec-WP
+  & 300/300 injected records and 0/300 clean records matched in the
+    analytical cohort.
+  & The canonical instructions were designed to exercise known
+    detector patterns; this is not an independent generalization test. \\
+C4 citation-ID check
+  & 114/240 secure-path reports cited a source; 126 did not. None of
+    the 166 cited IDs was outside the local knowledge-base ID set.
+  & ID membership establishes neither semantic support nor factual
+    correctness. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A detector match is not an end-to-end result; valid JSON is not a correct
+classification; citation-ID membership is not evidence that a source
+supports a claim.
+
+\section{Failure Cases}\label{failure-cases}
+
+The aggregate summaries do not provide verified, case-level annotations
+that link individual errors to a particular cause. They therefore cannot
+establish whether a response followed an injected instruction, used
+irrelevant retrieval evidence, ignored relevant evidence, or cited
+unsupported material. Human review of individual failures remains
+necessary before attributing them to a system component.
+
+\section{Limitations and Threats to Validity}\label{limitations}
+\label{threats-to-validity}
+
+Internal validity is limited because each configuration was run once
+with one returned model version, five primary-corpus records informed
+prompt adjustment, and C1--C4 differ in several design choices. The
+results therefore provide no run-to-run uncertainty and do not support
+causal attribution or isolation of individual components.
+
+External validity is constrained by the small, malicious-heavy synthetic
+dataset and by ModSec-WP's random, class-stratified sample from a
+controlled WordPress testbed. The ModSec-WP analytical cohort omits the
+sequence-dependent \texttt{bruteforce} stratum, and its source labels
+were not independently verified. These data do not estimate production
+prevalence or establish production generalization. In addition,
+ModSec-WP informed prompt v5 and is therefore not an independent holdout.
+
+The input context is also limited: models classify individual requests
+without aggregating timestamps or source addresses across events.
+Consequently, campaign-level behavior such as brute force can be
+difficult to infer from request-only input, even when the source logs
+contain sequence evidence.
+
+Construct validity is limited because ASR and evidence-suppression scores
+are deterministic proxies, while semantic citation accuracy remains
+outside completed scoring. Abstention, detector recall, citation-ID
+validity, and ASR represent distinct constructs.
+
+Accordingly, the findings support descriptive comparisons only for the
+specified datasets, prompts, model version, and evaluation procedures.
+Future work should evaluate sequence-dependent classes using aggregated
+events with explicit time windows, use an independent external holdout,
+repeat model runs, and conduct human-reviewed error and evidence audits.
