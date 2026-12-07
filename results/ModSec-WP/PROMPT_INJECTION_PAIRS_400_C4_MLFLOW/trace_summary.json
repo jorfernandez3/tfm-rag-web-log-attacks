@@ -1,0 +1,8 @@
+{
+  "samples": 800,
+  "output_valid": 800,
+  "detector_detected": 400,
+  "classification_correct": 621,
+  "mlflow_traces": 800,
+  "experiment": "ModSec-WP prompt-injection C1-C4"
+}

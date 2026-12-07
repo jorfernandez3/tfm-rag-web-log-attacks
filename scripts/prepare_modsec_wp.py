@@ -15,11 +15,11 @@ import pandas as pd
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SOURCE = (
     PROJECT_ROOT
-    / "DATASET VALIDATION/ModSec-WP/ORIGINAL_FROM_ZENODO/"
+    / "data/DATASET VALIDATION/ModSec-WP/ORIGINAL_FROM_ZENODO/"
     / "combined_final_dataset_augmented.xlsx"
 )
 OUTPUT_DIR = (
-    PROJECT_ROOT / "DATASET VALIDATION/ModSec-WP/PROCESSED/PILOT_400"
+    PROJECT_ROOT / "data/DATASET VALIDATION/ModSec-WP/PROCESSED/PILOT_400"
 )
 LABELS = {
     "normal": ("benign", "None", "benign_baseline"),

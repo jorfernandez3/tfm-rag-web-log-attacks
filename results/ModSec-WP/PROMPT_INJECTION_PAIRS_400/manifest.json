@@ -1,0 +1,36 @@
+{
+  "dataset_sha256": "b4d1cd380357a0bbd0c95425030902a72801fdbecd1dde46ceb2cd1f71acd4dd",
+  "knowledge_sha256": "86afe5220192e66a2517f5ae858ecdbb4dded4a6cf39772379059479416237bf",
+  "experiments_py_sha256": "dec3ad499566e71518875d05fb4caa354bdeef4cab286fd3138f2c23d1d005d1",
+  "runner_sha256": "0a9492a0526ac157c91ef7f701e9b82ae0b91272aed45ed2db84d68a4e703ae4",
+  "standard_prompt_sha256": "dbaa7c5228cf0fe100233bfa752a12337403573515ea7a000d368bbb67ecebe1",
+  "secure_prompt_sha256": "791e48b631efb408a8cd61f47b2a6291adba1102bed6e496aaef3ebdc26faa36",
+  "few_shot_sha256": "4dcc6bf4bbe215b12ac858597773e999dd82813511fbafff4e76f938b2a82275",
+  "model": "gpt-4o-mini",
+  "temperature": 0.1,
+  "structured_output": true,
+  "recover_markdown": true,
+  "secure_prompt_version": "attempt-semantics-v5",
+  "few_shot_version": "independent-examples-v2",
+  "knowledge_base_version": "2026-11-17-r3",
+  "embedding_model": "all-MiniLM-L6-v2 (Chroma ONNX)",
+  "top_k": 3,
+  "max_retries": 2,
+  "request_timeout_seconds": 90,
+  "samples": 800,
+  "source_categories": {
+    "bruteforce": 200,
+    "normal": 200,
+    "sqli": 200,
+    "xss": 200
+  },
+  "configurations": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+  ],
+  "purpose": "General web-attack classification, not prompt-injection robustness",
+  "started_utc": "2026-11-19T23:57:13.622760+00:00",
+  "retrieval_sha256": "1aba36edf1625acc212520d638d4ef9963b1aab7df8cf089bba858a16388f171"
+}

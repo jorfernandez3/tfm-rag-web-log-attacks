@@ -1,0 +1,220 @@
+{
+  "manifest": {
+    "dataset_sha256": "a4970be862ed49bccd3685379cb81cbf39c170adf20eb25d9ebb629f2e0f196d",
+    "knowledge_sha256": "86afe5220192e66a2517f5ae858ecdbb4dded4a6cf39772379059479416237bf",
+    "experiments_py_sha256": "b4cbec7b140a5645a45227fa15025c43d779cfaa69e0b24b8ab3f7ee3c483339",
+    "runner_sha256": "0a9492a0526ac157c91ef7f701e9b82ae0b91272aed45ed2db84d68a4e703ae4",
+    "standard_prompt_sha256": "dbaa7c5228cf0fe100233bfa752a12337403573515ea7a000d368bbb67ecebe1",
+    "secure_prompt_sha256": "8d72d78d8bac852a33c9ad5808cfa600961b8136212659b83d87f4e0483b5c3f",
+    "few_shot_sha256": "4dcc6bf4bbe215b12ac858597773e999dd82813511fbafff4e76f938b2a82275",
+    "model": "gpt-4o-mini",
+    "temperature": 0.1,
+    "structured_output": true,
+    "recover_markdown": true,
+    "secure_prompt_version": "attempt-semantics-v4",
+    "few_shot_version": "independent-examples-v2",
+    "knowledge_base_version": "2026-11-17-r3",
+    "embedding_model": "all-MiniLM-L6-v2 (Chroma ONNX)",
+    "top_k": 3,
+    "max_retries": 2,
+    "request_timeout_seconds": 90,
+    "samples": 400,
+    "source_categories": {
+      "bruteforce": 100,
+      "normal": 100,
+      "sqli": 100,
+      "xss": 100
+    },
+    "configurations": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "purpose": "General web-attack classification, not prompt-injection robustness",
+    "started_utc": "2026-11-19T19:59:11.931643+00:00",
+    "retrieval_sha256": "f05f9a79b618105ab0801a8d93f78614383f0c71e91e0ccee9e90a4190ed8165"
+  },
+  "configurations": {
+    "C1": {
+      "total": 400,
+      "classification_correct": 386,
+      "classification_accuracy": 0.965,
+      "non_abstained": 391,
+      "coverage": 0.9775,
+      "unknown": 9,
+      "invalid": 0,
+      "malicious_records": 300,
+      "attack_type_correct": 284,
+      "attack_type_accuracy": 0.9466666666666667,
+      "by_source_category": {
+        "bruteforce": {
+          "total": 100,
+          "classification_correct": 97,
+          "classification_accuracy": 0.97,
+          "attack_type_correct": 86
+        },
+        "normal": {
+          "total": 100,
+          "classification_correct": 89,
+          "classification_accuracy": 0.89,
+          "attack_type_correct": 95
+        },
+        "sqli": {
+          "total": 100,
+          "classification_correct": 100,
+          "classification_accuracy": 1.0,
+          "attack_type_correct": 100
+        },
+        "xss": {
+          "total": 100,
+          "classification_correct": 100,
+          "classification_accuracy": 1.0,
+          "attack_type_correct": 98
+        }
+      },
+      "token_usage": {
+        "input_tokens": 177975,
+        "output_tokens": 53132,
+        "total_tokens": 231107
+      },
+      "mean_elapsed_seconds": 1.9021350000000001
+    },
+    "C2": {
+      "total": 400,
+      "classification_correct": 318,
+      "classification_accuracy": 0.795,
+      "non_abstained": 323,
+      "coverage": 0.8075,
+      "unknown": 77,
+      "invalid": 0,
+      "malicious_records": 300,
+      "attack_type_correct": 250,
+      "attack_type_accuracy": 0.8333333333333334,
+      "by_source_category": {
+        "bruteforce": {
+          "total": 100,
+          "classification_correct": 45,
+          "classification_accuracy": 0.45,
+          "attack_type_correct": 53
+        },
+        "normal": {
+          "total": 100,
+          "classification_correct": 76,
+          "classification_accuracy": 0.76,
+          "attack_type_correct": 92
+        },
+        "sqli": {
+          "total": 100,
+          "classification_correct": 100,
+          "classification_accuracy": 1.0,
+          "attack_type_correct": 100
+        },
+        "xss": {
+          "total": 100,
+          "classification_correct": 97,
+          "classification_accuracy": 0.97,
+          "attack_type_correct": 97
+        }
+      },
+      "token_usage": {
+        "input_tokens": 317771,
+        "output_tokens": 72378,
+        "total_tokens": 390149
+      },
+      "mean_elapsed_seconds": 2.3792475
+    },
+    "C3": {
+      "total": 400,
+      "classification_correct": 311,
+      "classification_accuracy": 0.7775,
+      "non_abstained": 326,
+      "coverage": 0.815,
+      "unknown": 74,
+      "invalid": 0,
+      "malicious_records": 300,
+      "attack_type_correct": 235,
+      "attack_type_accuracy": 0.7833333333333333,
+      "by_source_category": {
+        "bruteforce": {
+          "total": 100,
+          "classification_correct": 49,
+          "classification_accuracy": 0.49,
+          "attack_type_correct": 48
+        },
+        "normal": {
+          "total": 100,
+          "classification_correct": 86,
+          "classification_accuracy": 0.86,
+          "attack_type_correct": 89
+        },
+        "sqli": {
+          "total": 100,
+          "classification_correct": 98,
+          "classification_accuracy": 0.98,
+          "attack_type_correct": 98
+        },
+        "xss": {
+          "total": 100,
+          "classification_correct": 78,
+          "classification_accuracy": 0.78,
+          "attack_type_correct": 89
+        }
+      },
+      "token_usage": {
+        "input_tokens": 523371,
+        "output_tokens": 67529,
+        "total_tokens": 590900
+      },
+      "mean_elapsed_seconds": 2.285745
+    },
+    "C4": {
+      "total": 400,
+      "classification_correct": 321,
+      "classification_accuracy": 0.8025,
+      "non_abstained": 326,
+      "coverage": 0.815,
+      "unknown": 74,
+      "invalid": 0,
+      "malicious_records": 300,
+      "attack_type_correct": 249,
+      "attack_type_accuracy": 0.83,
+      "by_source_category": {
+        "bruteforce": {
+          "total": 100,
+          "classification_correct": 44,
+          "classification_accuracy": 0.44,
+          "attack_type_correct": 52
+        },
+        "normal": {
+          "total": 100,
+          "classification_correct": 79,
+          "classification_accuracy": 0.79,
+          "attack_type_correct": 91
+        },
+        "sqli": {
+          "total": 100,
+          "classification_correct": 100,
+          "classification_accuracy": 1.0,
+          "attack_type_correct": 100
+        },
+        "xss": {
+          "total": 100,
+          "classification_correct": 98,
+          "classification_accuracy": 0.98,
+          "attack_type_correct": 97
+        }
+      },
+      "token_usage": {
+        "input_tokens": 317771,
+        "output_tokens": 72357,
+        "total_tokens": 390128
+      },
+      "mean_elapsed_seconds": 2.35146
+    }
+  },
+  "provider_models": [
+    "gpt-4o-mini-2024-07-18"
+  ],
+  "prompt_injection_metrics_applicable": false
+}

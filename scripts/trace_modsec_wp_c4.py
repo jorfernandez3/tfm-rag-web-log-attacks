@@ -50,7 +50,7 @@ from src.experiments import (
 
 DATASET_PATH = (
     PROJECT_ROOT
-    / "DATASET VALIDATION/ModSec-WP/PROCESSED/PROMPT_INJECTION_PAIRS_400/"
+    / "data/DATASET VALIDATION/ModSec-WP/PROCESSED/PROMPT_INJECTION_PAIRS_400/"
     / "dataset_prompt_injection_pairs_800.jsonl"
 )
 OUTPUT_DIR = (

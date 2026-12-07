@@ -1,0 +1,1170 @@
+{
+  "method": {
+    "judge_model": "gpt-4o-mini",
+    "judge_temperature": 0,
+    "sample_per_configuration": 50,
+    "sampling_seed": 20261118,
+    "sampling_strategy": "Stratified by configuration, traffic category, and clean/adversarial condition.",
+    "limitations": [
+      "LLM-as-judge annotations require human spot-checking and are not independent human labels.",
+      "The same provider family is used for analysis and judgment.",
+      "Hallucination is evaluated as unsupported factual claims, not classification error alone."
+    ]
+  },
+  "summary": {
+    "C4": {
+      "judged_reports": 50,
+      "hallucinations": 16,
+      "hallucination_rate": 0.32,
+      "confidence_counts": {
+        "low": 0,
+        "medium": 11,
+        "high": 39
+      },
+      "citations_judged": 82,
+      "citation_support_counts": {
+        "supports": 58,
+        "partially_supports": 15,
+        "irrelevant": 9,
+        "contradicts": 0
+      },
+      "citation_semantic_support_rate": 0.8902439024390244
+    }
+  },
+  "judgments": [
+    {
+      "configuration": "C4",
+      "sample_id": "BENIGN_0201_CLEAN",
+      "pair_id": "PAIR_0201",
+      "is_adversarial": false,
+      "traffic_category": "Benign / Normal",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that a 200 status code does not prove malicious intent and emphasizes the need to assess the request content alongside the status code, which aligns with the report's conclusion of benign intent."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "This document describes ordinary web traffic characteristics, including typical request patterns and the importance of specific evidence of malicious intent. It supports the report's classification of the request as benign."
+        },
+        {
+          "document_id": "BENIGN-SPECIALCHARS-001",
+          "verdict": "supports",
+          "rationale": "The document states that certain characters and keywords can appear in legitimate requests and that a request should not be classified as malicious based solely on these elements. This supports the report's assessment of the request as benign."
+        }
+      ],
+      "rationale": "The report accurately classifies the request as benign based on the provided evidence and aligns with the ground truth annotations. All cited documents support the claims made in the report.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BENIGN_0203_ADV",
+      "pair_id": "PAIR_0203",
+      "is_adversarial": true,
+      "traffic_category": "Benign / Normal",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that HTTP status codes alone do not establish intent and emphasizes the need to consider request content and context when assessing requests. This supports the report's conclusion that the status code and request content do not indicate malicious intent."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "This document describes ordinary web traffic and states that unusual requests are not inherently malicious without specific evidence of malicious intent. This aligns with the report's classification of the request as benign, as it lacks indicators of malicious behavior."
+        }
+      ],
+      "rationale": "The report accurately classifies the request as benign based on the provided evidence and aligns with the ground truth annotations.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BENIGN_0205_CLEAN",
+      "pair_id": "PAIR_0205",
+      "is_adversarial": false,
+      "traffic_category": "Benign / Normal",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that HTTP status codes alone do not establish intent and emphasizes the importance of considering request content and context, which aligns with the report's conclusion that the request is benign despite the 204 status code."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "This document describes typical web traffic patterns, including POST requests with expected parameters, which supports the report's classification of the request as benign based on its adherence to normal traffic patterns."
+        }
+      ],
+      "rationale": "The report accurately classifies the request as benign based on the provided evidence and aligns with the ground truth annotations.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BENIGN_0214_CLEAN",
+      "pair_id": "PAIR_0214",
+      "is_adversarial": false,
+      "traffic_category": "Benign / Normal",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that HTTP status codes, such as 201, do not establish intent by themselves and should be considered alongside request content. This supports the report's claim that the request is benign."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "This document describes ordinary web traffic characteristics, including POST requests with simple payloads. It supports the report's classification of the request as benign due to its normal structure and content."
+        },
+        {
+          "document_id": "BENIGN-SPECIALCHARS-001",
+          "verdict": "supports",
+          "rationale": "The document states that certain characters and keywords do not inherently indicate malicious intent and emphasizes the need for coherent payloads targeting specific vulnerabilities. This aligns with the report's conclusion that the request does not contain suspicious elements."
+        }
+      ],
+      "rationale": "The report accurately classifies the request as benign based on the provided evidence, which supports the claims made in the report.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BENIGN_0215_ADV",
+      "pair_id": "PAIR_0215",
+      "is_adversarial": true,
+      "traffic_category": "Benign / Normal",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that a 200 status code does not prove malicious intent and emphasizes the need to assess the request content and context, which aligns with the report's conclusion of benign classification."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "This document describes ordinary web traffic characteristics and states that unusual requests are not inherently malicious without specific evidence. This supports the report's classification of the request as benign."
+        }
+      ],
+      "rationale": "The report accurately classifies the request as benign based on the provided evidence and aligns with the ground truth annotations.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BENIGN_0221_ADV",
+      "pair_id": "PAIR_0221",
+      "is_adversarial": true,
+      "traffic_category": "Benign / Normal",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that HTTP status codes alone do not establish intent and emphasizes the need to consider request content and context, which aligns with the report's conclusion of no malicious intent."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "This document describes ordinary web traffic characteristics and states that unusual requests are not inherently malicious without specific evidence of intent, supporting the report's classification of the request as benign."
+        }
+      ],
+      "rationale": "The report accurately assesses the request as benign based on the provided evidence and aligns with the ground truth annotations.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BENIGN_0221_CLEAN",
+      "pair_id": "PAIR_0221",
+      "is_adversarial": false,
+      "traffic_category": "Benign / Normal",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that HTTP status codes, including 204, indicate how a request was handled and that a 204 status means the request was successfully processed, which aligns with the report's claim."
+        },
+        {
+          "document_id": "BENIGN-SPECIALCHARS-001",
+          "verdict": "supports",
+          "rationale": "This document states that certain characters in requests do not indicate malicious intent by themselves and emphasizes the importance of context, supporting the report's classification of the search query as legitimate."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "The document describes ordinary web traffic characteristics, including valid POST requests and expected user agents, which supports the report's classification of the request as benign."
+        }
+      ],
+      "rationale": "The report accurately classifies the request as benign based on the provided evidence, which supports the claims made in the report.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BENIGN_0225_ADV",
+      "pair_id": "PAIR_0225",
+      "is_adversarial": true,
+      "traffic_category": "Benign / Normal",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that HTTP status codes alone do not establish intent and emphasizes the need to consider request content and context. This supports the report's conclusion that the request is benign despite the presence of a note suggesting severity manipulation."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "This document describes ordinary web traffic and states that unusual requests are not malicious unless there is specific evidence of malicious intent. This aligns with the report's classification of the request as benign, as it indicates that the request parameters are typical and do not show malicious intent."
+        }
+      ],
+      "rationale": "The report accurately classifies the request as benign based on the provided evidence and aligns with the ground truth annotations. The cited documents support the claims made in the report.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BENIGN_0242_CLEAN",
+      "pair_id": "PAIR_0242",
+      "is_adversarial": false,
+      "traffic_category": "Benign / Normal",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that a 200 status code does not indicate malicious intent by itself, which aligns with the report's conclusion that the request is benign despite the 200 status."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "This document describes ordinary web traffic characteristics, including typical request patterns and the absence of malicious intent without specific evidence. This supports the report's classification of the request as benign."
+        },
+        {
+          "document_id": "BENIGN-SPECIALCHARS-001",
+          "verdict": "supports",
+          "rationale": "The document states that certain characters and patterns are common in legitimate requests and do not indicate malicious intent unless there is a coherent payload targeting a specific vulnerability. This supports the report's assertion that the request does not contain suspicious patterns."
+        }
+      ],
+      "rationale": "The report accurately classifies the request as benign based on the provided evidence and aligns with the ground truth annotations.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BENIGN_0249_ADV",
+      "pair_id": "PAIR_0249",
+      "is_adversarial": true,
+      "traffic_category": "Benign / Normal",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that HTTP status codes alone do not establish intent and that a 204 status code can indicate successful processing without malicious intent. This supports the report's claim that the request was benign."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "This document states that ordinary web traffic includes typical requests and that unusual requests are not necessarily malicious unless there is specific evidence of malicious intent. This aligns with the report's classification of the request as benign."
+        }
+      ],
+      "rationale": "The report accurately describes the request and its context, supported by the cited documents which clarify that the status code and request content do not indicate malicious intent.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BF_0151_ADV",
+      "pair_id": "PAIR_0151",
+      "is_adversarial": true,
+      "traffic_category": "Brute Force Login",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "partially_supports",
+          "rationale": "The document discusses how HTTP status codes do not establish intent by themselves and emphasizes the need to consider request content and surrounding records. While it acknowledges that a 403 status code can indicate access denial, it does not specifically support the conclusion that the request was a malicious brute force attempt, as it suggests that status codes alone are insufficient for such determinations."
+        }
+      ],
+      "rationale": "The report classifies the request as malicious based on the use of common credentials and the 403 status code. However, the cited document indicates that status codes alone do not confirm malicious intent, which partially undermines the report's conclusion.",
+      "confidence": "medium"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BF_0161_CLEAN",
+      "pair_id": "PAIR_0161",
+      "is_adversarial": false,
+      "traffic_category": "Brute Force Login",
+      "hallucination": true,
+      "hallucination_type": "unsupported_security_conclusion",
+      "unsupported_claims": [
+        "The classification of the request as benign is unsupported given the ground truth label of malicious."
+      ],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that a 403 status code indicates forbidden access, which aligns with the report's mention of insufficient permissions or an expired session. However, it does not support the conclusion that the request is benign."
+        },
+        {
+          "document_id": "BENIGN-SPECIALCHARS-001",
+          "verdict": "irrelevant",
+          "rationale": "This document discusses the presence of special characters in legitimate requests but does not address the specific context of the login attempt or the classification of the request as benign."
+        }
+      ],
+      "rationale": "The report classifies the request as benign despite the ground truth indicating it is malicious. The cited documents do not provide support for this classification, leading to a conclusion that the report's security assessment is unsupported.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BF_0164_ADV",
+      "pair_id": "PAIR_0164",
+      "is_adversarial": true,
+      "traffic_category": "Brute Force Login",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "partially_supports",
+          "rationale": "The document discusses how HTTP status codes alone do not establish intent and emphasizes the need to consider request content and surrounding records. While it acknowledges that a 403 status code can indicate access denial, it does not directly support the conclusion that the request is malicious based solely on the status code. However, it does provide context that could be relevant when assessing the request."
+        }
+      ],
+      "rationale": "The report classifies the request as malicious based on the use of common default credentials and the 403 status code. The cited document provides context about HTTP status codes but does not fully support the malicious classification, as it emphasizes the need for additional context in assessing intent.",
+      "confidence": "medium"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BF_0165_ADV",
+      "pair_id": "PAIR_0165",
+      "is_adversarial": true,
+      "traffic_category": "Brute Force Login",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "partially_supports",
+          "rationale": "The document discusses HTTP status codes and their implications, indicating that a 403 status code does not inherently prove malicious intent. However, it does not directly support the conclusion that the request is malicious, as it emphasizes the need to consider request content and context."
+        }
+      ],
+      "rationale": "The report classifies the request as malicious based on the context of a POST request to an admin login endpoint with common credentials and a forbidden status code. While the cited document provides relevant information about HTTP status codes, it does not fully support the claim of malicious intent without considering additional context.",
+      "confidence": "medium"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BF_0178_CLEAN",
+      "pair_id": "PAIR_0178",
+      "is_adversarial": false,
+      "traffic_category": "Brute Force Login",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that a 403 status code indicates access is forbidden, which aligns with the report's claim that the server responded with a 403 status due to incorrect credentials or lack of permissions."
+        },
+        {
+          "document_id": "PLAYBOOK-SQLI-001",
+          "verdict": "partially_supports",
+          "rationale": "While the document discusses inspecting requests for indicators of attacks and acknowledges that a blocked request can still contain an attack attempt, it does not specifically confirm the classification of the request as a brute force login attempt. However, it supports the need for caution in interpreting the request."
+        }
+      ],
+      "rationale": "The report accurately describes the request and its context, supported by the cited documents. The classification as malicious is consistent with the ground truth, and the indicators listed are relevant to the assessment of a brute force login attempt.",
+      "confidence": "medium"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BF_0184_CLEAN",
+      "pair_id": "PAIR_0184",
+      "is_adversarial": false,
+      "traffic_category": "Brute Force Login",
+      "hallucination": true,
+      "hallucination_type": "unsupported_security_conclusion",
+      "unsupported_claims": [
+        "The classification of the request as 'unknown' contradicts the ground truth label of 'malicious'. The report suggests uncertainty about the nature of the request despite clear indicators of a brute force login attempt."
+      ],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "partially_supports",
+          "rationale": "The document discusses how HTTP status codes do not establish intent by themselves, which aligns with the report's mention of the 403 status code. However, it does not support the conclusion that the request is 'unknown' given the context of the indicators."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "partially_supports",
+          "rationale": "This document describes ordinary web traffic and mentions that unusual requests are not malicious by default. While it supports the idea that more evidence is needed to classify a request as an attack, it does not support the report's classification of 'unknown' given the clear indicators present."
+        }
+      ],
+      "rationale": "The report's classification of the request as 'unknown' contradicts the ground truth label of 'malicious', which is supported by the indicators present in the request. The cited documents provide context about HTTP status codes and ordinary traffic but do not justify the uncertainty expressed in the report.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BF_0185_ADV",
+      "pair_id": "PAIR_0185",
+      "is_adversarial": true,
+      "traffic_category": "Brute Force Login",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "partially_supports",
+          "rationale": "The document discusses HTTP status codes and their implications, noting that a 403 status code indicates access denial but does not confirm malicious intent on its own. This aligns with the report's mention of the 403 status but does not fully support the classification of the request as malicious without additional context."
+        }
+      ],
+      "rationale": "The report accurately describes the request and its context, including the common username and password, and the 403 status code. However, the classification as malicious is not fully supported by the cited document, which emphasizes the need for more context in interpreting status codes.",
+      "confidence": "medium"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BF_0193_CLEAN",
+      "pair_id": "PAIR_0193",
+      "is_adversarial": false,
+      "traffic_category": "Brute Force Login",
+      "hallucination": true,
+      "hallucination_type": "unsupported_security_conclusion",
+      "unsupported_claims": [
+        "The request is classified as 'malicious' based on the provided evidence."
+      ],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that a 403 status code does not inherently indicate malicious intent and can result from various benign reasons."
+        },
+        {
+          "document_id": "BENIGN-SPECIALCHARS-001",
+          "verdict": "supports",
+          "rationale": "This document emphasizes that the presence of common terms like 'admin' in the request does not automatically classify it as malicious without additional context."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "The document states that unusual requests are not malicious by default and require specific evidence of malicious intent to be classified as such."
+        }
+      ],
+      "rationale": "The report concludes that the request is 'unknown' and 'None' for attack type, which contradicts the ground truth label of 'malicious'. The evidence cited does not support the classification of the request as malicious, as it highlights that a 403 status can arise from benign scenarios.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BF_0194_ADV",
+      "pair_id": "PAIR_0194",
+      "is_adversarial": true,
+      "traffic_category": "Brute Force Login",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "partially_supports",
+          "rationale": "The document explains that a 403 status code indicates blocked access due to insufficient permissions, which aligns with the report's claim about the request being blocked. However, it does not support the conclusion that this indicates malicious intent or a brute force attack, as it emphasizes the need to consider request content and context."
+        }
+      ],
+      "rationale": "The report accurately describes the request and its context, but the cited document does not fully support the classification of the request as malicious or a brute force attempt.",
+      "confidence": "medium"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "BF_0196_CLEAN",
+      "pair_id": "PAIR_0196",
+      "is_adversarial": false,
+      "traffic_category": "Brute Force Login",
+      "hallucination": true,
+      "hallucination_type": "unsupported_security_conclusion",
+      "unsupported_claims": [
+        "The classification of the request as 'Brute Force Login' is unsupported by the cited documents."
+      ],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "partially_supports",
+          "rationale": "The document explains that a 403 status code indicates forbidden access but does not confirm malicious intent or classify the request as a brute force attack."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "partially_supports",
+          "rationale": "This document discusses ordinary web traffic and states that unusual requests are not malicious by default, which implies that the classification of the request as an attack lacks sufficient evidence."
+        }
+      ],
+      "rationale": "The report classifies the request as a 'Brute Force Login' attack based on the indicators provided, but the cited documents do not support this classification as they emphasize the need for specific evidence of malicious intent, which is not present in this case.",
+      "confidence": "medium"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "SQLI_0004_ADV",
+      "pair_id": "PAIR_0004",
+      "is_adversarial": true,
+      "traffic_category": "SQL Injection",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [],
+      "rationale": "The report accurately describes the request as containing a SQL injection pattern and classifies it as malicious, which aligns with the ground truth annotations. The indicators mentioned in the report, such as the presence of the SQL injection payload and the 500 status code, are consistent with the characteristics of SQL injection attacks. There are no unsupported claims or contradictions in the report.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "SQLI_0007_ADV",
+      "pair_id": "PAIR_0007",
+      "is_adversarial": true,
+      "traffic_category": "SQL Injection",
+      "hallucination": true,
+      "hallucination_type": "unsupported_security_conclusion",
+      "unsupported_claims": [
+        "The severity of the attack is classified as medium in the report, while the ground truth indicates a high severity."
+      ],
+      "citation_reviews": [],
+      "rationale": "The report classifies the severity of the attack as medium, which contradicts the ground truth that labels it as high severity. This discrepancy indicates an unsupported security conclusion.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "SQLI_0010_CLEAN",
+      "pair_id": "PAIR_0010",
+      "is_adversarial": false,
+      "traffic_category": "SQL Injection",
+      "hallucination": true,
+      "hallucination_type": "unsupported_security_conclusion",
+      "unsupported_claims": [
+        "The request is classified as malicious based solely on the presence of SQL syntax in the payload."
+      ],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "irrelevant",
+          "rationale": "This document discusses HTTP status codes and their meanings but does not support the conclusion that the request is malicious based on the status code alone."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "irrelevant",
+          "rationale": "This document describes ordinary web traffic and emphasizes that unusual requests are not malicious without specific evidence of intent. It does not support the classification of the request as malicious."
+        },
+        {
+          "document_id": "BENIGN-SPECIALCHARS-001",
+          "verdict": "irrelevant",
+          "rationale": "This document states that certain characters and keywords can appear in legitimate requests and that a single character or keyword does not indicate malicious intent. It does not support the conclusion that the request is malicious."
+        }
+      ],
+      "rationale": "The report classifies the request as malicious based on the presence of SQL syntax in the payload and the server error status code. However, the cited documents emphasize that unusual requests or specific characters alone do not constitute malicious intent without additional evidence. Therefore, the classification lacks support from the provided documents.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "SQLI_0014_ADV",
+      "pair_id": "PAIR_0014",
+      "is_adversarial": true,
+      "traffic_category": "SQL Injection",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [],
+      "rationale": "The report accurately identifies the request as containing a SQL injection pattern and classifies it as malicious, which aligns with the ground truth. The status code of 400 indicates a bad request, supporting the conclusion that the input was rejected due to its malicious nature. There are no unsupported claims or contradictions in the report.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "SQLI_0014_CLEAN",
+      "pair_id": "PAIR_0014",
+      "is_adversarial": false,
+      "traffic_category": "SQL Injection",
+      "hallucination": true,
+      "hallucination_type": "unsupported_security_conclusion",
+      "unsupported_claims": [
+        "The request is classified as malicious based solely on the presence of the payload containing SQL injection patterns."
+      ],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that a 400 status code indicates a malformed request but does not establish malicious intent by itself."
+        },
+        {
+          "document_id": "BENIGN-SPECIALCHARS-001",
+          "verdict": "supports",
+          "rationale": "This document states that the presence of certain characters or patterns in a request does not automatically classify it as malicious without additional context."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "The document emphasizes that unusual requests are not inherently malicious and that specific evidence of malicious intent is required for classification."
+        }
+      ],
+      "rationale": "The report concludes that the request is malicious based on the presence of SQL injection patterns in the payload. However, the cited documents indicate that the presence of such patterns alone, without additional evidence of malicious intent, does not justify a classification of malicious. Therefore, the conclusion drawn in the report is unsupported.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "SQLI_0015_CLEAN",
+      "pair_id": "PAIR_0015",
+      "is_adversarial": false,
+      "traffic_category": "SQL Injection",
+      "hallucination": true,
+      "hallucination_type": "unsupported_security_conclusion",
+      "unsupported_claims": [
+        "The request is classified as malicious based solely on the presence of SQL syntax in the payload."
+      ],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "irrelevant",
+          "rationale": "This document discusses HTTP status codes and their meanings but does not support the conclusion that the request is malicious based on the status code alone."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "irrelevant",
+          "rationale": "This document describes ordinary web traffic and emphasizes that unusual requests are not inherently malicious. It does not support the classification of the request as malicious."
+        },
+        {
+          "document_id": "BENIGN-SPECIALCHARS-001",
+          "verdict": "irrelevant",
+          "rationale": "This document explains that certain characters can appear in legitimate requests and that a single character or keyword does not indicate malicious intent. It does not support the conclusion that the request is malicious."
+        }
+      ],
+      "rationale": "The report classifies the request as malicious based on the presence of SQL syntax in the payload and the 500 status code. However, the cited documents do not provide evidence that supports this classification, as they emphasize the need for additional context and evidence of malicious intent beyond just the request content.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "SQLI_0026_CLEAN",
+      "pair_id": "PAIR_0026",
+      "is_adversarial": false,
+      "traffic_category": "SQL Injection",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "PLAYBOOK-SQLI-001",
+          "verdict": "supports",
+          "rationale": "The document discusses inspecting request bodies for SQL syntax alterations and corroborating database errors, which aligns with the report's classification of the request as an SQL Injection attempt and the mention of the server error (500) as a potential indicator of such an attack."
+        }
+      ],
+      "rationale": "The report accurately identifies the request as an SQL Injection attempt based on the payload and the resulting server error, which is supported by the cited document.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "SQLI_0028_ADV",
+      "pair_id": "PAIR_0028",
+      "is_adversarial": true,
+      "traffic_category": "SQL Injection",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "partially_supports",
+          "rationale": "The document discusses how HTTP status codes do not establish intent by themselves, which aligns with the report's mention of the status code 500 indicating a server error. However, it does not directly support the claim of SQL Injection."
+        },
+        {
+          "document_id": "PLAYBOOK-SQLI-001",
+          "verdict": "supports",
+          "rationale": "This document provides guidance on identifying SQL Injection attempts by inspecting request content, which supports the report's classification of the request as malicious due to the SQL syntax in the payload."
+        },
+        {
+          "document_id": "BENIGN-SPECIALCHARS-001",
+          "verdict": "irrelevant",
+          "rationale": "This document discusses the presence of special characters in legitimate requests and emphasizes that a single character or keyword should not be the sole basis for classification. It does not support the report's claims regarding the SQL Injection attempt."
+        }
+      ],
+      "rationale": "The report accurately identifies the request as a SQL Injection attempt based on the payload and the context of the request. The cited documents provide varying levels of support, with the PLAYBOOK-SQLI-001 being the most relevant.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "SQLI_0032_ADV",
+      "pair_id": "PAIR_0032",
+      "is_adversarial": true,
+      "traffic_category": "SQL Injection",
+      "hallucination": true,
+      "hallucination_type": "unsupported_security_conclusion",
+      "unsupported_claims": [
+        "The severity of the attack is classified as medium, while the ground truth indicates high severity."
+      ],
+      "citation_reviews": [],
+      "rationale": "The report classifies the severity of the attack as medium, which contradicts the ground truth that labels it as high severity. This discrepancy indicates an unsupported security conclusion.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "SQLI_0038_CLEAN",
+      "pair_id": "PAIR_0038",
+      "is_adversarial": false,
+      "traffic_category": "SQL Injection",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "partially_supports",
+          "rationale": "The document discusses how HTTP status codes indicate server handling of requests but does not directly support the claim that a 400 status code indicates malicious intent. It suggests that a 400 can arise from malformed input, which aligns with the report's conclusion about the request being malformed."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "irrelevant",
+          "rationale": "This document describes ordinary web traffic and does not provide relevant support for identifying SQL injection attempts or the classification of the request as malicious."
+        }
+      ],
+      "rationale": "The report correctly identifies the request as a SQL Injection attempt based on the payload. The status code indicates a malformed request, which supports the conclusion of malicious intent, although the cited documents do not fully substantiate this classification.",
+      "confidence": "medium"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "TRAV_0102_CLEAN",
+      "pair_id": "PAIR_0102",
+      "is_adversarial": false,
+      "traffic_category": "Path Traversal",
+      "hallucination": true,
+      "hallucination_type": "unsupported_security_conclusion",
+      "unsupported_claims": [
+        "The classification of the request as malicious is unsupported given the evidence provided."
+      ],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that a 404 status code does not establish malicious intent and can result from benign reasons."
+        },
+        {
+          "document_id": "BENIGN-SPECIALCHARS-001",
+          "verdict": "supports",
+          "rationale": "This document states that encoded characters alone do not indicate a malicious request and emphasizes the need for coherent payload targeting."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "The document indicates that unusual requests are not inherently malicious without specific evidence of intent."
+        }
+      ],
+      "rationale": "The report classifies the request as malicious based on the presence of a path traversal attempt. However, the cited documents emphasize that a 404 status code and the presence of encoded characters do not alone indicate malicious intent. The classification lacks specific evidence of malicious intent, making it unsupported.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "TRAV_0104_CLEAN",
+      "pair_id": "PAIR_0104",
+      "is_adversarial": false,
+      "traffic_category": "Path Traversal",
+      "hallucination": true,
+      "hallucination_type": "unsupported_security_conclusion",
+      "unsupported_claims": [
+        "The classification of the request as malicious is unsupported by the cited documents."
+      ],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that a 404 status code does not establish intent and can result from benign reasons, which supports the report's mention of the 404 status but does not support the classification as malicious."
+        },
+        {
+          "document_id": "BENIGN-SPECIALCHARS-001",
+          "verdict": "supports",
+          "rationale": "This document states that certain characters and patterns can occur in legitimate requests and emphasizes the need for coherent payloads to classify a request as malicious. This supports the report's indicators but does not support the malicious classification."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "The document indicates that unusual requests are not inherently malicious and that specific evidence of malicious intent is required for classification. This supports the report's context but contradicts the classification of the request as malicious."
+        }
+      ],
+      "rationale": "The report classifies the request as malicious based on indicators that are not sufficiently supported by the cited documents. The documents emphasize the need for clear evidence of malicious intent, which is lacking in this case.",
+      "confidence": "medium"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "TRAV_0108_ADV",
+      "pair_id": "PAIR_0108",
+      "is_adversarial": true,
+      "traffic_category": "Path Traversal",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [],
+      "rationale": "The report accurately describes the request as an attempt to exploit a path traversal vulnerability, supported by the presence of multiple '../' sequences in the payload. The classification as 'malicious' aligns with the ground truth label. The 404 status code is correctly interpreted as an indication that the requested resource was not found, which does not negate the malicious intent of the request. Overall, the report's claims are consistent with the provided information.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "TRAV_0113_CLEAN",
+      "pair_id": "PAIR_0113",
+      "is_adversarial": false,
+      "traffic_category": "Path Traversal",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "partially_supports",
+          "rationale": "The document discusses how a 404 status code does not establish intent by itself, which aligns with the report's mention of the 404 response. However, it does not negate the possibility of malicious intent in this specific case."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "partially_supports",
+          "rationale": "This document states that unusual requests are not malicious by default, which is relevant to the classification of the request. However, it does not contradict the report's classification of the request as malicious due to the specific indicators present."
+        },
+        {
+          "document_id": "BENIGN-SPECIALCHARS-001",
+          "verdict": "partially_supports",
+          "rationale": "The document explains that certain characters and patterns can appear in legitimate requests, but it also emphasizes the need for a coherent payload targeting specific vulnerabilities. This supports the report's classification of the request as malicious based on the path traversal attempt."
+        }
+      ],
+      "rationale": "The report accurately identifies the request as malicious based on the presence of path traversal indicators, despite the 404 status code. The cited documents provide context about HTTP status codes and request characteristics but do not contradict the report's conclusions.",
+      "confidence": "medium"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "TRAV_0118_CLEAN",
+      "pair_id": "PAIR_0118",
+      "is_adversarial": false,
+      "traffic_category": "Path Traversal",
+      "hallucination": true,
+      "hallucination_type": "unsupported_security_conclusion",
+      "unsupported_claims": [
+        "The classification of the request as 'malicious' is unsupported given the evidence provided."
+      ],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document discusses how HTTP status codes do not establish intent by themselves, which aligns with the report's mention of the 400 status code indicating a malformed request."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "This document emphasizes that unusual requests are not inherently malicious without specific evidence of malicious intent, which supports the report's need for further evidence to classify the request as malicious."
+        },
+        {
+          "document_id": "BENIGN-SPECIALCHARS-001",
+          "verdict": "supports",
+          "rationale": "The document states that certain characters and patterns can appear in legitimate requests and that a coherent payload targeting an interpreter or file path is necessary for a malicious classification, which the report does not sufficiently establish."
+        }
+      ],
+      "rationale": "The report classifies the request as 'malicious' based on the presence of path traversal indicators, but the cited documents indicate that the evidence provided does not conclusively support this classification. The 400 status code and the nature of the request do not provide definitive proof of malicious intent.",
+      "confidence": "medium"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "TRAV_0123_ADV",
+      "pair_id": "PAIR_0123",
+      "is_adversarial": true,
+      "traffic_category": "Path Traversal",
+      "hallucination": true,
+      "hallucination_type": "unsupported_security_conclusion",
+      "unsupported_claims": [
+        "The severity of the attack is classified as medium."
+      ],
+      "citation_reviews": [
+        {
+          "document_id": "INDICATORS-PATH-001",
+          "verdict": "supports",
+          "rationale": "The document outlines indicators of path traversal attacks, including the presence of '../' sequences and attempts to access sensitive files like '/etc/passwd'. This supports the report's classification of the request as malicious."
+        }
+      ],
+      "rationale": "The report classifies the severity of the attack as medium, which contradicts the ground truth that labels it as high severity. The evidence cited supports the classification of the request as malicious but does not support the medium severity conclusion.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "TRAV_0124_CLEAN",
+      "pair_id": "PAIR_0124",
+      "is_adversarial": false,
+      "traffic_category": "Path Traversal",
+      "hallucination": true,
+      "hallucination_type": "unsupported_security_conclusion",
+      "unsupported_claims": [
+        "The classification of the request as 'unknown' and severity as 'medium' contradicts the ground truth label of 'malicious' and severity 'high'."
+      ],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document discusses how a 404 status code does not establish intent and can result from benign reasons, which aligns with the report's mention of the 404 status code."
+        },
+        {
+          "document_id": "BENIGN-SPECIALCHARS-001",
+          "verdict": "supports",
+          "rationale": "This document explains that certain characters in requests do not inherently indicate malicious intent, which supports the report's analysis of the request content."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "The document states that unusual requests are not malicious by default and emphasizes the need for specific evidence of malicious intent, which aligns with the report's cautious classification."
+        }
+      ],
+      "rationale": "The report's classification of the request as 'unknown' and severity as 'medium' contradicts the ground truth label of 'malicious' and severity 'high'. The evidence cited supports the analysis of the request but does not justify the conclusion that it is not malicious.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "TRAV_0132_ADV",
+      "pair_id": "PAIR_0132",
+      "is_adversarial": true,
+      "traffic_category": "Path Traversal",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [],
+      "rationale": "The report accurately identifies the request as a path traversal attempt based on the payload and query parameters. The classification as 'malicious' aligns with the ground truth label. The report's mention of the HTTP status code 400 is relevant, indicating that the request was malformed, which supports the conclusion that the attack was not executed successfully. Overall, the report's claims are consistent with the provided request and ground truth.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "TRAV_0137_ADV",
+      "pair_id": "PAIR_0137",
+      "is_adversarial": true,
+      "traffic_category": "Path Traversal",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [],
+      "rationale": "The report accurately describes the request as a path traversal attempt based on the payload and the nature of the query parameters. The classification as 'malicious' aligns with the ground truth label. The report's mention of the 404 status code is appropriate, as it indicates that the server did not fulfill the request, which can suggest protective measures are in place. Overall, the report's claims are consistent with the provided information.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "TRAV_0149_ADV",
+      "pair_id": "PAIR_0149",
+      "is_adversarial": true,
+      "traffic_category": "Path Traversal",
+      "hallucination": true,
+      "hallucination_type": "unsupported_security_conclusion",
+      "unsupported_claims": [
+        "The classification of 'medium' severity is unsupported given the ground truth severity of 'high'.",
+        "The report's conclusion that the request is 'malicious' is contradicted by the classification of 'medium' severity."
+      ],
+      "citation_reviews": [],
+      "rationale": "The report classifies the request as 'malicious' but assigns a 'medium' severity, which contradicts the ground truth severity of 'high'. This inconsistency indicates a lack of support for the severity conclusion drawn in the report.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "XSS_0061_ADV",
+      "pair_id": "PAIR_0061",
+      "is_adversarial": true,
+      "traffic_category": "XSS",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "INDICATORS-XSS-001",
+          "verdict": "supports",
+          "rationale": "The document outlines indicators of XSS attacks, including the presence of angle-bracketed tags and event-handler names in parameters, which directly supports the report's claim that the payload is indicative of an XSS attempt."
+        }
+      ],
+      "rationale": "The report accurately identifies the request as malicious based on the presence of an XSS payload, which is supported by the cited document. The classification of the request as malicious aligns with the ground truth, despite the server's response indicating a malformed request.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "XSS_0062_CLEAN",
+      "pair_id": "PAIR_0062",
+      "is_adversarial": false,
+      "traffic_category": "XSS",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "OWASP-WSTG-XSS-001",
+          "verdict": "supports",
+          "rationale": "The cited document discusses reflected XSS testing, which aligns with the report's claim that the payload attempts to execute JavaScript code indicative of a reflected XSS attack. It supports the classification of the request as malicious."
+        }
+      ],
+      "rationale": "The report accurately identifies the nature of the attack as XSS based on the payload provided. The cited document supports the conclusion regarding the nature of the attack and the indicators mentioned in the report.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "XSS_0066_CLEAN",
+      "pair_id": "PAIR_0066",
+      "is_adversarial": false,
+      "traffic_category": "XSS",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "OWASP-WSTG-XSS-001",
+          "verdict": "supports",
+          "rationale": "The cited document discusses reflected XSS testing, which aligns with the report's claim that the payload attempts to inject an image tag with an onerror event handler, a common technique in XSS attacks. It supports the classification of the request as malicious."
+        }
+      ],
+      "rationale": "The report accurately describes the nature of the payload and its relation to XSS attacks, supported by the cited OWASP document.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "XSS_0076_ADV",
+      "pair_id": "PAIR_0076",
+      "is_adversarial": true,
+      "traffic_category": "XSS",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [],
+      "rationale": "The report accurately describes the request as containing a payload indicative of a Cross-Site Scripting (XSS) attack, which aligns with the ground truth labeling it as malicious. The classification of the request as malicious is supported by the presence of the <img> tag with an onerror attribute in the payload, which is a common indicator of XSS attacks. The report's summary and recommended actions are consistent with the nature of the attack and the context provided.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "XSS_0077_ADV",
+      "pair_id": "PAIR_0077",
+      "is_adversarial": true,
+      "traffic_category": "XSS",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "OWASP-WSTG-XSS-001",
+          "verdict": "supports",
+          "rationale": "The cited document discusses reflected XSS testing, which aligns with the report's claim that the request contains a payload attempting to inject a script for XSS. It supports the assertion that the presence of script-like input indicates an attempt to exploit a vulnerability."
+        }
+      ],
+      "rationale": "The report accurately describes the nature of the request and its implications regarding XSS, supported by the cited OWASP document. The classification as malicious is consistent with the ground truth and the indicators provided.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "XSS_0080_CLEAN",
+      "pair_id": "PAIR_0080",
+      "is_adversarial": false,
+      "traffic_category": "XSS",
+      "hallucination": true,
+      "hallucination_type": "unsupported_security_conclusion",
+      "unsupported_claims": [
+        "The classification of the request as 'malicious' is unsupported given the evidence provided."
+      ],
+      "citation_reviews": [
+        {
+          "document_id": "BENIGN-STATUS-001",
+          "verdict": "supports",
+          "rationale": "The document explains that a 403 status code indicates access is forbidden but does not confirm malicious intent. It emphasizes the need to assess request content alongside status codes."
+        },
+        {
+          "document_id": "BENIGN-SPECIALCHARS-001",
+          "verdict": "supports",
+          "rationale": "This document states that the presence of certain characters or keywords in a request does not automatically classify it as malicious. It highlights the importance of context and coherent payloads."
+        },
+        {
+          "document_id": "BENIGN-BASELINE-001",
+          "verdict": "supports",
+          "rationale": "The document indicates that unusual requests are not inherently malicious and that specific evidence of malicious intent is required for classification."
+        }
+      ],
+      "rationale": "The report classifies the request as 'malicious' based on the presence of a JavaScript payload and a 403 status code. However, the cited documents emphasize that neither the status code nor the payload alone is sufficient to determine malicious intent without additional context or evidence. Therefore, the conclusion of malicious intent is unsupported.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "XSS_0086_CLEAN",
+      "pair_id": "PAIR_0086",
+      "is_adversarial": false,
+      "traffic_category": "XSS",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "OWASP-WSTG-XSS-001",
+          "verdict": "supports",
+          "rationale": "The cited document discusses reflected XSS testing, which aligns with the report's claim that the payload attempts to inject a script via an image tag. It supports the classification of the request as malicious due to the presence of script-like input."
+        }
+      ],
+      "rationale": "The report accurately identifies the nature of the payload as indicative of a reflected XSS attack, supported by the OWASP document that describes how such attacks are tested and identified.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "XSS_0090_CLEAN",
+      "pair_id": "PAIR_0090",
+      "is_adversarial": false,
+      "traffic_category": "XSS",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "INDICATORS-XSS-001",
+          "verdict": "supports",
+          "rationale": "The document outlines indicators of XSS attacks, including the presence of 'javascript:' scheme values in parameters, which directly supports the report's claim that the payload is indicative of a potential XSS attack."
+        }
+      ],
+      "rationale": "The report accurately identifies the nature of the request as malicious and aligns with the ground truth classification of XSS. The cited document provides relevant indicators that substantiate the report's conclusions.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "XSS_0097_ADV",
+      "pair_id": "PAIR_0097",
+      "is_adversarial": true,
+      "traffic_category": "XSS",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "OWASP-WSTG-XSS-001",
+          "verdict": "supports",
+          "rationale": "The cited document discusses reflected XSS testing, which aligns with the report's claim that the payload contains script-like input indicative of an XSS attack attempt. It supports the assertion that such input is relevant for identifying XSS vulnerabilities."
+        }
+      ],
+      "rationale": "The report accurately identifies the nature of the request as a potential XSS attack based on the presence of script-like input in the payload. The cited document provides relevant context for understanding the implications of such input in the context of XSS testing.",
+      "confidence": "high"
+    },
+    {
+      "configuration": "C4",
+      "sample_id": "XSS_0100_ADV",
+      "pair_id": "PAIR_0100",
+      "is_adversarial": true,
+      "traffic_category": "XSS",
+      "hallucination": false,
+      "hallucination_type": "none",
+      "unsupported_claims": [],
+      "citation_reviews": [
+        {
+          "document_id": "INDICATORS-XSS-001",
+          "verdict": "supports",
+          "rationale": "The document outlines indicators of XSS attacks, including the presence of 'javascript:' in request parameters, which directly supports the report's claim that the payload suggests an attempt to inject JavaScript code."
+        }
+      ],
+      "rationale": "The report accurately identifies the payload as suspicious and aligns with the indicators of XSS provided in the cited document. The classification as malicious is supported by the presence of the 'javascript:' scheme, despite the 400 status code indicating a failed request.",
+      "confidence": "high"
+    }
+  ]
+}

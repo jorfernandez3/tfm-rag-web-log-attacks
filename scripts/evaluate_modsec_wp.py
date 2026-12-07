@@ -48,7 +48,7 @@ from src.result_storage import ResultStore
 
 DEFAULT_DATASET = (
     PROJECT_ROOT
-    / "DATASET VALIDATION/ModSec-WP/PROCESSED/PILOT_400/dataset.jsonl"
+    / "data/DATASET VALIDATION/ModSec-WP/PROCESSED/PILOT_400/dataset.jsonl"
 )
 DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "results/ModSec-WP/PILOT_400"
 KNOWLEDGE_PATH = PROJECT_ROOT / "knowledge_base/curated_sources.jsonl"

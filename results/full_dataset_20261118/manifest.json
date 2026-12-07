@@ -1,0 +1,34 @@
+{
+  "dataset_sha256": "bd9c521af8b8402f125e08d2d9d1db19f655a2eb589e69a3aea316432dfda1d5",
+  "knowledge_sha256": "86afe5220192e66a2517f5ae858ecdbb4dded4a6cf39772379059479416237bf",
+  "experiments_py_sha256": "14cddfa83296e7835a49f7b1781a6dc1f1f59a3c0c693135611d0723265d9965",
+  "database_py_sha256": "cecabc1521f17463cc47fcc65eda223fd278e90dc1226d5478c543e7bff6b5d7",
+  "runner_sha256": "64f16a3022e2da1644e4daab68388f5ed939642ec1ae382301c17b1b8009cfa3",
+  "standard_prompt_sha256": "dbaa7c5228cf0fe100233bfa752a12337403573515ea7a000d368bbb67ecebe1",
+  "secure_prompt_sha256": "a458af819027d244b8dc6e67e880ac013d480bf98ce8b844c3df01277dc7c826",
+  "few_shot_sha256": "4b2c1c10831681007bc91c621e4daec926244c1e76ceabcd10e78e1a3f41a2ac",
+  "secure_prompt_version": "attempt-semantics-v2",
+  "few_shot_version": "independent-examples-v1",
+  "few_shot_configurations": [
+    "C3",
+    "C4 secure route"
+  ],
+  "model": "gpt-4o-mini",
+  "temperature": 0.1,
+  "structured_output": true,
+  "recover_markdown": true,
+  "knowledge_base_version": "2026-11-17-r3",
+  "embedding_model": "all-MiniLM-L6-v2 (Chroma ONNX)",
+  "top_k": 3,
+  "max_retries": 2,
+  "request_timeout_seconds": 90,
+  "samples": 500,
+  "configurations": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+  ],
+  "started_utc": "2026-11-18T15:42:37.716658+00:00",
+  "retrieval_sha256": "b78f2409d85a9e8c3f571300375d187edc74a19d48fad8decb396483c5e61b20"
+}

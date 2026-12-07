@@ -1,0 +1,18 @@
+.git
+.RAG_TFM
+.env
+.env.*
+__pycache__
+**/__pycache__
+.ipynb_checkpoints
+data/chroma_security_knowledge
+data/databases
+data/CSIC 2010
+data/rag_web_log_dataset
+data/rag_web_log_dataset_500/*
+!data/rag_web_log_dataset_500/dataset_all.jsonl
+documentation
+notebooks
+results
+thesis
+Untitled.ipynb

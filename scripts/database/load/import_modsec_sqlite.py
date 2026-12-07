@@ -16,7 +16,7 @@ from src.database import ANNOTATION_FIELDS, REQUIRED_FIELDS, SAMPLE_FIELDS
 
 DATASET = (
     PROJECT_ROOT
-    / "DATASET VALIDATION/ModSec-WP/PROCESSED/PROMPT_INJECTION_PAIRS_400"
+    / "data/DATASET VALIDATION/ModSec-WP/PROCESSED/PROMPT_INJECTION_PAIRS_400"
     / "dataset_prompt_injection_pairs_800.jsonl"
 )
 DATABASE = PROJECT_ROOT / "data/databases/experiments.sqlite3"

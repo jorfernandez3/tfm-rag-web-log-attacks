@@ -1,0 +1,60 @@
+{
+  "source": "WordPress Web Attack Audit Log Dataset (ModSec-WP)",
+  "source_doi": "10.5281/zenodo.21872151",
+  "source_license": "CC BY 4.0",
+  "source_record_count": 108883,
+  "source_label_counts": {
+    "bruteforce": 7568,
+    "fileinclusion-ldf": 6290,
+    "normal": 12597,
+    "rce": 4172,
+    "sqli": 69631,
+    "xss": 8625
+  },
+  "included_source_labels": [
+    "normal",
+    "sqli",
+    "xss",
+    "bruteforce"
+  ],
+  "excluded_source_labels": [
+    "fileinclusion-ldf",
+    "rce"
+  ],
+  "included_unique_request_counts": {
+    "normal": 2127,
+    "sqli": 12696,
+    "xss": 1271,
+    "bruteforce": 1887
+  },
+  "conflicting_request_fingerprints_excluded": 2,
+  "deduplication": "Exact match on method, URL path, query, request body, and user agent; rows with conflicting labels are excluded. Response status is excluded from the duplicate key.",
+  "sample_seed": 42,
+  "samples_per_class": 100,
+  "sample_count": 400,
+  "ground_truth_mapping": {
+    "normal": "benign / None",
+    "sqli": "malicious / SQL Injection",
+    "xss": "malicious / XSS",
+    "bruteforce": "malicious / Brute Force Login"
+  },
+  "input_fields": [
+    "http_method",
+    "url",
+    "query_parameters",
+    "request_body",
+    "user_agent",
+    "status_code"
+  ],
+  "excluded_input_fields": [
+    "response_body",
+    "ModSecurity rule metadata",
+    "remote_address",
+    "request_host",
+    "transaction_id",
+    "event_time"
+  ],
+  "prompt_injection_evaluation": false,
+  "source_file": "combined_final_dataset_augmented.xlsx",
+  "source_sha256": "f959c79e185502b03206f6fdeb29306a65571394c2f009dda503d43ba306d16d"
+}

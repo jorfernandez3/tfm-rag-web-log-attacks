@@ -15,7 +15,7 @@ DATABASE = PROJECT_ROOT / "data/databases/experiments.sqlite3"
 SYNTHETIC = PROJECT_ROOT / "data/rag_web_log_dataset_500/dataset_all.jsonl"
 MODSEC = (
     PROJECT_ROOT
-    / "DATASET VALIDATION/ModSec-WP/PROCESSED/PROMPT_INJECTION_PAIRS_400"
+    / "data/DATASET VALIDATION/ModSec-WP/PROCESSED/PROMPT_INJECTION_PAIRS_400"
     / "dataset_prompt_injection_pairs_800.jsonl"
 )
 

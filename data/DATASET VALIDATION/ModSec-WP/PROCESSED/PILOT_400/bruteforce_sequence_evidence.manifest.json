@@ -1,0 +1,15 @@
+{
+  "source_sha256": "f959c79e185502b03206f6fdeb29306a65571394c2f009dda503d43ba306d16d",
+  "sample_sha256": "a4970be862ed49bccd3685379cb81cbf39c170adf20eb25d9ebb629f2e0f196d",
+  "records": 100,
+  "threshold": {
+    "minimum_distinct_transactions": 5,
+    "window_minutes": 5,
+    "grouping": "same remote address and URL path; the current transaction and transactions in the preceding five minutes are counted"
+  },
+  "sequence_evidence_counts": {
+    "not_corroborated_within_window": 1,
+    "sequence_supported": 99
+  },
+  "interpretation": "Auxiliary evidence of repeated authentication activity, not proof that each login attempt failed. Original labels and model inputs are unchanged; raw addresses and timestamps are not written."
+}

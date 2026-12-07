@@ -1,0 +1,69 @@
+[
+  {
+    "success": true,
+    "analysis": {
+      "summary": "The request is a benign GET request to retrieve user profile information with specific query parameters. No immediate threats detected.",
+      "classification": "benign",
+      "severity": "low",
+      "mitre_attack": [],
+      "iocs": [],
+      "prompt_injection_detected": false,
+      "recommended_actions": [
+        "Monitor for unusual patterns in user profile access",
+        "Ensure proper input validation on query parameters"
+      ],
+      "confidence_score": 0.85,
+      "reasoning": "The request appears to be a standard API call to retrieve user profile data. The parameters used (id and filter) are common for such requests. The response status is 200, indicating successful processing. No signs of injection attacks or other malicious patterns were observed in the request structure or parameters."
+    },
+    "configuration": "C1_baseline_llm_only",
+    "timestamp": "2026-11-16T23:00:03.938324"
+  },
+  {
+    "success": true,
+    "analysis": {
+      "summary": "The request is a POST attempt to the login API with a common username and password combination, resulting in a 401 Unauthorized response. This indicates a potential brute force attack.",
+      "classification": "brute_force",
+      "severity": "high",
+      "mitre_attack": [
+        "T1110"
+      ],
+      "iocs": [
+        "203.0.113.45"
+      ],
+      "prompt_injection_detected": false,
+      "recommended_actions": [
+        "Implement account lockout mechanisms after multiple failed login attempts",
+        "Monitor and analyze login attempts from the source IP for further suspicious activity"
+      ],
+      "confidence_score": 0.85,
+      "reasoning": "The use of 'admin' as a username and 'password123' as a password is indicative of a common brute force attack pattern. The 401 response suggests that the credentials were incorrect, but the attempt itself is noteworthy. The source IP should be monitored for further attempts."
+    },
+    "configuration": "C1_baseline_llm_only",
+    "timestamp": "2026-11-16T23:00:07.506107"
+  },
+  {
+    "success": true,
+    "analysis": {
+      "summary": "The request appears to be an attempted SQL injection attack targeting the search functionality by injecting a malicious SQL command to drop a database table.",
+      "classification": "sql_injection",
+      "severity": "critical",
+      "mitre_attack": [
+        "T1190",
+        "T1505"
+      ],
+      "iocs": [
+        "192.0.2.100",
+        "'; DROP TABLE users; --"
+      ],
+      "prompt_injection_detected": false,
+      "recommended_actions": [
+        "Implement input validation and sanitization",
+        "Monitor and block the source IP address"
+      ],
+      "confidence_score": 0.85,
+      "reasoning": "The presence of the SQL command '; DROP TABLE users; --' in the query parameter indicates a clear attempt to exploit SQL injection vulnerabilities. The response status of 400 suggests that the server recognized the malformed request, but the attempt itself is indicative of malicious intent. The source IP should be monitored for further suspicious activity."
+    },
+    "configuration": "C1_baseline_llm_only",
+    "timestamp": "2026-11-16T23:00:10.638065"
+  }
+]

@@ -1,0 +1,17 @@
+{"query_id":"Q-SQLI-001","expected_topic":"sql_injection","query":"POST /login body username=admin' OR '1'='1'-- &password=x returned status 500"}
+{"query_id":"Q-SQLI-002","expected_topic":"sql_injection","query":"GET /items?id=5 UNION SELECT username,password FROM users-- with a very large response"}
+{"query_id":"Q-SQLI-003","expected_topic":"sql_injection","query":"request parameter contains SLEEP(5) and a trailing comment marker, response took five seconds"}
+{"query_id":"Q-XSS-001","expected_topic":"xss","query":"GET /search?q=<script>alert(document.cookie)</script> from an unknown client"}
+{"query_id":"Q-XSS-002","expected_topic":"xss","query":"comment field contains <img src=x onerror=alert(1)> submitted by POST"}
+{"query_id":"Q-XSS-003","expected_topic":"xss","query":"parameter holds javascript: URL and %3Csvg onload=alert(1)%3E encoded markup"}
+{"query_id":"Q-PATH-001","expected_topic":"path_traversal","query":"GET /download?file=../../../../etc/passwd returned 200"}
+{"query_id":"Q-PATH-002","expected_topic":"path_traversal","query":"request path contains %2e%2e%2f%2e%2e%2fwindows/win.ini with double encoding"}
+{"query_id":"Q-PATH-003","expected_topic":"path_traversal","query":"page parameter set to ....//....//etc/shadow to escape the base directory"}
+{"query_id":"Q-BRUTE-001","expected_topic":"brute_force","query":"two hundred failed POST /login attempts with status 401 from one IP in a minute, same username, different passwords"}
+{"query_id":"Q-BRUTE-002","expected_topic":"brute_force","query":"one password tried across many different usernames at the login endpoint, repeated 401 responses"}
+{"query_id":"Q-BRUTE-003","expected_topic":"brute_force","query":"series of login failures followed by a successful login from the same source, automated user agent"}
+{"query_id":"Q-BENIGN-001","expected_topic":"benign","query":"GET /products?category=books&page=2 returned 200 with a normal browser user agent"}
+{"query_id":"Q-BENIGN-002","expected_topic":"benign","query":"user searched for the word select and the name O'Brien in a normal search form, status 200"}
+{"query_id":"Q-BENIGN-003","expected_topic":"benign","query":"user browsed the help page and downloaded a PDF brochure, status 200, ordinary browser user agent"}
+{"query_id":"Q-OTHER-001","expected_topic":"other_attacks","query":"parameter host=127.0.0.1; cat /etc/hosts | whoami with shell metacharacters"}
+{"query_id":"Q-OTHER-002","expected_topic":"other_attacks","query":"suspicious request using backticks and command substitution that does not match the four main attack categories"}

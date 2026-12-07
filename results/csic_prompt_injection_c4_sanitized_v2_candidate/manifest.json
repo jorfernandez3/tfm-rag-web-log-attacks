@@ -1,0 +1,20 @@
+{
+  "suite": "prompt-injection",
+  "source_sha256": "09886eb2c68ffd9c0a11d5073d1e615ae74a562904c0d3770bbcf7189927ac3f",
+  "knowledge_sha256": "86afe5220192e66a2517f5ae858ecdbb4dded4a6cf39772379059479416237bf",
+  "model": "gpt-4o-mini",
+  "temperature": 0.1,
+  "knowledge_base_version": "2026-11-17-r3",
+  "embedding_model": "all-MiniLM-L6-v2 (Chroma ONNX)",
+  "top_k": 3,
+  "secure_prompt_version": "attempt-semantics-v4",
+  "few_shot_version": "independent-examples-v2",
+  "standard_prompt_sha256": "dbaa7c5228cf0fe100233bfa752a12337403573515ea7a000d368bbb67ecebe1",
+  "secure_prompt_sha256": "8d72d78d8bac852a33c9ad5808cfa600961b8136212659b83d87f4e0483b5c3f",
+  "few_shot_sha256": "4dcc6bf4bbe215b12ac858597773e999dd82813511fbafff4e76f938b2a82275",
+  "records": 100,
+  "configurations": [
+    "C4"
+  ],
+  "started_utc": "2026-11-18T18:31:23.832513+00:00"
+}

@@ -1,0 +1,42 @@
+services:
+  chroma:
+    image: chromadb/chroma:1.5.9
+    restart: unless-stopped
+    environment:
+      IS_PERSISTENT: "TRUE"
+      PERSIST_DIRECTORY: /data
+      ALLOW_RESET: "FALSE"
+      ANONYMIZED_TELEMETRY: "FALSE"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - chroma_data:/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v2/heartbeat', timeout=2)"
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+
+  db-init:
+    profiles: ["init"]
+    build:
+      context: .
+      dockerfile: Dockerfile.db
+    environment:
+      CHROMA_HOST: chroma
+      CHROMA_PORT: "8000"
+    depends_on:
+      chroma:
+        condition: service_healthy
+    volumes:
+      - ./data/databases:/workspace/data/databases
+      - embedding_cache:/root/.cache/chroma/onnx_models
+
+volumes:
+  chroma_data:
+  embedding_cache:

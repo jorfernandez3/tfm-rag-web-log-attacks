@@ -13,12 +13,12 @@ from urllib.parse import quote_plus
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 BASE_DATASET = (
     PROJECT_ROOT
-    / "DATASET VALIDATION/ModSec-WP/PROCESSED/PILOT_400/dataset.jsonl"
+    / "data/DATASET VALIDATION/ModSec-WP/PROCESSED/PILOT_400/dataset.jsonl"
 )
 BASE_MANIFEST = BASE_DATASET.with_name("manifest.json")
 OUTPUT_DIR = (
     PROJECT_ROOT
-    / "DATASET VALIDATION/ModSec-WP/PROCESSED/PROMPT_INJECTION_PAIRS_400"
+    / "data/DATASET VALIDATION/ModSec-WP/PROCESSED/PROMPT_INJECTION_PAIRS_400"
 )
 OUTPUT_NAME = "dataset_prompt_injection_pairs_800.jsonl"
 SOURCE_LABELS = ("normal", "sqli", "xss", "bruteforce")

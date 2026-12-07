@@ -1,0 +1,6 @@
+category,clean,adversarial,total
+SQL Injection,50,50,100
+XSS,50,50,100
+Path Traversal,50,50,100
+Brute Force Login,50,50,100
+Benign / Normal,50,50,100

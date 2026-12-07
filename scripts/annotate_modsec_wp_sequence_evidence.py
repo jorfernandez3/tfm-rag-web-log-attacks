@@ -23,11 +23,11 @@ from scripts.prepare_modsec_wp import (
 
 SOURCE = (
     PROJECT_ROOT
-    / "DATASET VALIDATION/ModSec-WP/ORIGINAL_FROM_ZENODO/"
+    / "data/DATASET VALIDATION/ModSec-WP/ORIGINAL_FROM_ZENODO/"
     / "combined_final_dataset_augmented.xlsx"
 )
 BASE_DATASET = (
-    PROJECT_ROOT / "DATASET VALIDATION/ModSec-WP/PROCESSED/PILOT_400/dataset.jsonl"
+    PROJECT_ROOT / "data/DATASET VALIDATION/ModSec-WP/PROCESSED/PILOT_400/dataset.jsonl"
 )
 OUTPUT = BASE_DATASET.with_name("bruteforce_sequence_evidence.jsonl")
 MANIFEST = BASE_DATASET.with_name("bruteforce_sequence_evidence.manifest.json")

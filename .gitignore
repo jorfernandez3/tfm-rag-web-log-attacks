@@ -33,4 +33,15 @@ venv/
 # Local data / large generated files
 data/raw/
 results/logs/
+data/databases/*.sqlite3
+data/chroma_security_knowledge/
+
+# Local runtime and scratch files
+.RAG_TFM/
+Untitled.ipynb
+thesis/main.bbl-SAVE-ERROR
+thesis/main_bkp.pdf
+results/mlflow_c4_trace.db
+results/mlflow_artifacts/
+documentation/~$RAW.docx
 

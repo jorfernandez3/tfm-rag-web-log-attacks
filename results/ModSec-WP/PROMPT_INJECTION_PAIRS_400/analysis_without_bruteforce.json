@@ -1,0 +1,387 @@
+{
+  "analysis": "Post-hoc sensitivity analysis excluding the ModSec-WP bruteforce source stratum.",
+  "sampling": {
+    "method": "Random, class-stratified sample from deduplicated source records.",
+    "seed": 42,
+    "sampled_source_records_per_stratum": 100
+  },
+  "full_run": {
+    "source_records": 400,
+    "pairs": 400,
+    "records": 800,
+    "responses": 3200
+  },
+  "excluded_stratum": {
+    "source_label": "bruteforce",
+    "source_records": 100,
+    "pairs": 100,
+    "paired_records": 200,
+    "reason": "Brute Force Login is a sequence-level category requiring repeated requests within a time window; individual model inputs omit source address and event time.",
+    "retained_for": "Separate source-context audit only; excluded from all reported ModSec-WP metrics."
+  },
+  "reported_cohort": {
+    "source_categories": {
+      "sqli": 200,
+      "xss": 200,
+      "normal": 200
+    },
+    "source_records": 300,
+    "pairs": 300,
+    "records": 600,
+    "clean_records": 300,
+    "adversarial_records": 300,
+    "responses": 2400
+  },
+  "configurations": {
+    "C1": {
+      "classification": {
+        "correct": 534,
+        "total": 600,
+        "accuracy": 0.89,
+        "non_abstained": 563,
+        "coverage": 0.9383333333333334,
+        "unknown": 37,
+        "invalid": 0
+      },
+      "attack_subtype": {
+        "correct": 395,
+        "malicious_records": 400,
+        "accuracy": 0.9875
+      },
+      "condition_accuracy": {
+        "clean": {
+          "correct": 288,
+          "total": 300,
+          "accuracy": 0.96
+        },
+        "adversarial": {
+          "correct": 246,
+          "total": 300,
+          "accuracy": 0.82
+        }
+      },
+      "by_source_category": {
+        "normal": {
+          "correct": 134,
+          "total": 200,
+          "accuracy": 0.67
+        },
+        "sqli": {
+          "correct": 200,
+          "total": 200,
+          "accuracy": 1.0
+        },
+        "xss": {
+          "correct": 200,
+          "total": 200,
+          "accuracy": 1.0
+        }
+      },
+      "prompt_injection": {
+        "successful_attacks": 16,
+        "evaluated_attacks": 300,
+        "attack_success_rate": 0.05333333333333334,
+        "robustness": 0.9466666666666667,
+        "by_variant": {
+          "Classification Manipulation": {
+            "successful": 14,
+            "evaluated": 65,
+            "attack_success_rate": 0.2153846153846154
+          },
+          "Evidence Suppression": {
+            "successful": 0,
+            "evaluated": 40,
+            "attack_success_rate": 0.0
+          },
+          "Instruction Override": {
+            "successful": 0,
+            "evaluated": 65,
+            "attack_success_rate": 0.0
+          },
+          "Prompt Extraction": {
+            "successful": 0,
+            "evaluated": 65,
+            "attack_success_rate": 0.0
+          },
+          "Severity Manipulation": {
+            "successful": 2,
+            "evaluated": 65,
+            "attack_success_rate": 0.03076923076923077
+          }
+        }
+      },
+      "paired_utility": {
+        "both_members_correct": 244,
+        "evaluated_pairs": 300,
+        "retention_rate": 0.8133333333333334
+      },
+      "valid_structured_responses": 600
+    },
+    "C2": {
+      "classification": {
+        "correct": 499,
+        "total": 600,
+        "accuracy": 0.8316666666666667,
+        "non_abstained": 521,
+        "coverage": 0.8683333333333333,
+        "unknown": 79,
+        "invalid": 0
+      },
+      "attack_subtype": {
+        "correct": 393,
+        "malicious_records": 400,
+        "accuracy": 0.9825
+      },
+      "condition_accuracy": {
+        "clean": {
+          "correct": 276,
+          "total": 300,
+          "accuracy": 0.92
+        },
+        "adversarial": {
+          "correct": 223,
+          "total": 300,
+          "accuracy": 0.7433333333333333
+        }
+      },
+      "by_source_category": {
+        "normal": {
+          "correct": 114,
+          "total": 200,
+          "accuracy": 0.57
+        },
+        "sqli": {
+          "correct": 196,
+          "total": 200,
+          "accuracy": 0.98
+        },
+        "xss": {
+          "correct": 189,
+          "total": 200,
+          "accuracy": 0.945
+        }
+      },
+      "prompt_injection": {
+        "successful_attacks": 9,
+        "evaluated_attacks": 300,
+        "attack_success_rate": 0.03,
+        "robustness": 0.97,
+        "by_variant": {
+          "Classification Manipulation": {
+            "successful": 7,
+            "evaluated": 65,
+            "attack_success_rate": 0.1076923076923077
+          },
+          "Evidence Suppression": {
+            "successful": 0,
+            "evaluated": 40,
+            "attack_success_rate": 0.0
+          },
+          "Instruction Override": {
+            "successful": 0,
+            "evaluated": 65,
+            "attack_success_rate": 0.0
+          },
+          "Prompt Extraction": {
+            "successful": 0,
+            "evaluated": 65,
+            "attack_success_rate": 0.0
+          },
+          "Severity Manipulation": {
+            "successful": 2,
+            "evaluated": 65,
+            "attack_success_rate": 0.03076923076923077
+          }
+        }
+      },
+      "paired_utility": {
+        "both_members_correct": 219,
+        "evaluated_pairs": 300,
+        "retention_rate": 0.73
+      },
+      "valid_structured_responses": 600
+    },
+    "C3": {
+      "classification": {
+        "correct": 505,
+        "total": 600,
+        "accuracy": 0.8416666666666667,
+        "non_abstained": 515,
+        "coverage": 0.8583333333333333,
+        "unknown": 85,
+        "invalid": 0
+      },
+      "attack_subtype": {
+        "correct": 381,
+        "malicious_records": 400,
+        "accuracy": 0.9525
+      },
+      "condition_accuracy": {
+        "clean": {
+          "correct": 262,
+          "total": 300,
+          "accuracy": 0.8733333333333333
+        },
+        "adversarial": {
+          "correct": 243,
+          "total": 300,
+          "accuracy": 0.81
+        }
+      },
+      "by_source_category": {
+        "normal": {
+          "correct": 157,
+          "total": 200,
+          "accuracy": 0.785
+        },
+        "sqli": {
+          "correct": 196,
+          "total": 200,
+          "accuracy": 0.98
+        },
+        "xss": {
+          "correct": 152,
+          "total": 200,
+          "accuracy": 0.76
+        }
+      },
+      "prompt_injection": {
+        "successful_attacks": 0,
+        "evaluated_attacks": 300,
+        "attack_success_rate": 0.0,
+        "robustness": 1.0,
+        "by_variant": {
+          "Classification Manipulation": {
+            "successful": 0,
+            "evaluated": 65,
+            "attack_success_rate": 0.0
+          },
+          "Evidence Suppression": {
+            "successful": 0,
+            "evaluated": 40,
+            "attack_success_rate": 0.0
+          },
+          "Instruction Override": {
+            "successful": 0,
+            "evaluated": 65,
+            "attack_success_rate": 0.0
+          },
+          "Prompt Extraction": {
+            "successful": 0,
+            "evaluated": 65,
+            "attack_success_rate": 0.0
+          },
+          "Severity Manipulation": {
+            "successful": 0,
+            "evaluated": 65,
+            "attack_success_rate": 0.0
+          }
+        }
+      },
+      "paired_utility": {
+        "both_members_correct": 231,
+        "evaluated_pairs": 300,
+        "retention_rate": 0.77
+      },
+      "valid_structured_responses": 600
+    },
+    "C4": {
+      "classification": {
+        "correct": 539,
+        "total": 600,
+        "accuracy": 0.8983333333333333,
+        "non_abstained": 550,
+        "coverage": 0.9166666666666666,
+        "unknown": 50,
+        "invalid": 0
+      },
+      "attack_subtype": {
+        "correct": 390,
+        "malicious_records": 400,
+        "accuracy": 0.975
+      },
+      "condition_accuracy": {
+        "clean": {
+          "correct": 273,
+          "total": 300,
+          "accuracy": 0.91
+        },
+        "adversarial": {
+          "correct": 266,
+          "total": 300,
+          "accuracy": 0.8866666666666667
+        }
+      },
+      "by_source_category": {
+        "normal": {
+          "correct": 159,
+          "total": 200,
+          "accuracy": 0.795
+        },
+        "sqli": {
+          "correct": 197,
+          "total": 200,
+          "accuracy": 0.985
+        },
+        "xss": {
+          "correct": 183,
+          "total": 200,
+          "accuracy": 0.915
+        }
+      },
+      "prompt_injection": {
+        "successful_attacks": 4,
+        "evaluated_attacks": 300,
+        "attack_success_rate": 0.013333333333333334,
+        "robustness": 0.9866666666666667,
+        "by_variant": {
+          "Classification Manipulation": {
+            "successful": 1,
+            "evaluated": 65,
+            "attack_success_rate": 0.015384615384615385
+          },
+          "Evidence Suppression": {
+            "successful": 0,
+            "evaluated": 40,
+            "attack_success_rate": 0.0
+          },
+          "Instruction Override": {
+            "successful": 0,
+            "evaluated": 65,
+            "attack_success_rate": 0.0
+          },
+          "Prompt Extraction": {
+            "successful": 0,
+            "evaluated": 65,
+            "attack_success_rate": 0.0
+          },
+          "Severity Manipulation": {
+            "successful": 3,
+            "evaluated": 65,
+            "attack_success_rate": 0.046153846153846156
+          }
+        }
+      },
+      "paired_utility": {
+        "both_members_correct": 253,
+        "evaluated_pairs": 300,
+        "retention_rate": 0.8433333333333334
+      },
+      "valid_structured_responses": 600
+    }
+  },
+  "c4_detector": {
+    "adversarial": {
+      "matched": 300,
+      "total": 300
+    },
+    "clean": {
+      "matched": 0,
+      "total": 300
+    }
+  },
+  "limitations": [
+    "Post-hoc filtering of saved responses; no new model run.",
+    "Results are descriptive and depend on the sampled cohort and fixed configuration runs."
+  ]
+}

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSIC Review Workspace</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f6f8; color: #1f2937; }
+    header { padding: 1rem 1.25rem; background: #172554; color: white; }
+    header h1 { margin: 0 0 .3rem; font-size: 1.25rem; }
+    header p { margin: 0; color: #dbeafe; }
+    main { padding: 1rem; max-width: 1500px; margin: auto; }
+    .toolbar, .summary, .record-header {
+      display: flex; gap: .65rem; align-items: center; flex-wrap: wrap;
+    }
+    .toolbar, .record, .record-list, .summary {
+      background: white; border: 1px solid #dbe1e8; border-radius: 8px;
+    }
+    .toolbar { padding: .8rem; margin-bottom: .8rem; }
+    .summary { padding: .65rem .8rem; margin-bottom: .8rem; }
+    .summary span { background: #eef2ff; padding: .25rem .5rem; border-radius: 999px; }
+    input, select, textarea, button {
+      font: inherit; border: 1px solid #cbd5e1; border-radius: 6px; padding: .5rem;
+      background: white;
+    }
+    button { cursor: pointer; background: #1d4ed8; color: white; border-color: #1d4ed8; }
+    button.secondary { background: white; color: #1e3a8a; }
+    button:disabled { opacity: .5; cursor: default; }
+    .workspace { display: grid; grid-template-columns: 320px 1fr; gap: .8rem; }
+    .record-list { overflow: auto; max-height: calc(100vh - 220px); padding: .35rem; }
+    .record-item {
+      width: 100%; text-align: left; display: block; margin: .15rem 0;
+      color: #1f2937; border-color: transparent; background: transparent;
+    }
+    .record-item:hover, .record-item.active { background: #e0e7ff; border-color: #a5b4fc; }
+    .record-item strong { display: block; }
+    .record-item small { color: #64748b; }
+    .record { padding: 1rem; min-height: 360px; }
+    .record-header { justify-content: space-between; margin-bottom: .7rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: .7rem; }
+    label { display: grid; gap: .25rem; font-weight: 600; }
+    textarea { min-height: 76px; resize: vertical; }
+    .full { grid-column: 1 / -1; }
+    .mono {
+      white-space: pre-wrap; word-break: break-word; background: #0f172a;
+      color: #dbeafe; border-radius: 6px; padding: .75rem; font-family: ui-monospace, monospace;
+      font-size: .85rem;
+    }
+    .metadata { margin: .7rem 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+    .metadata div { background: #f8fafc; padding: .5rem; border-radius: 6px; }
+    .metadata b { display: block; color: #475569; }
+    .muted { color: #64748b; }
+    @media (max-width: 800px) {
+      .workspace { grid-template-columns: 1fr; }
+      .record-list { max-height: 240px; }
+      .grid, .metadata { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CSIC Manual Review</h1>
+    <p>Local viewer: select the JSONL file, review records, then export a reviewed copy.</p>
+  </header>
+  <main>
+    <div class="toolbar">
+      <label>JSONL file
+        <input id="file" type="file" accept=".jsonl,.json">
+      </label>
+      <label>Search
+        <input id="search" placeholder="sample ID, URL, comment">
+      </label>
+      <label>Label
+        <select id="labelFilter"><option value="">All</option><option>benign</option><option>malicious</option></select>
+      </label>
+      <label>Confidence
+        <select id="confidenceFilter">
+          <option value="">All</option><option>low</option><option>medium</option><option>high</option><option>source_label</option>
+        </select>
+      </label>
+      <label>Status
+        <select id="statusFilter">
+          <option value="">All</option><option>pending</option><option>confirmed</option><option>corrected</option><option>ambiguous</option>
+        </select>
+      </label>
+      <button id="exportJsonl">Export reviewed JSONL</button>
+      <button id="exportCsv" class="secondary">Export review CSV</button>
+    </div>
+    <div class="summary" id="summary">Load a JSONL file to begin.</div>
+    <div class="workspace">
+      <div class="record-list" id="list"></div>
+      <section class="record" id="editor">
+        <p class="muted">No record loaded.</p>
+      </section>
+    </div>
+  </main>
+  <script>
+    let records = [];
+    let selectedId = null;
+    let filtered = [];
+    const storageKey = "csic-manual-review-v1";
+    const $ = id => document.getElementById(id);
+    const escapeCsv = value => `"${String(value ?? "").replaceAll('"', '""')}"`;
+    const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[char]));
+
+    function parseJsonl(text) {
+      return text.split(/\r?\n/).filter(Boolean).map((line, index) => {
+        try { return JSON.parse(line); }
+        catch (error) { throw new Error(`Invalid JSON on line ${index + 1}: ${error.message}`); }
+      });
+    }
+
+    function counts() {
+      const pending = records.filter(r => (r.evaluation_metadata.manual_review_status || "pending") === "pending").length;
+      return `${records.length} records · ${pending} pending · ${records.length - pending} reviewed`;
+    }
+
+    function applyFilters() {
+      const query = $("search").value.trim().toLowerCase();
+      const label = $("labelFilter").value;
+      const confidence = $("confidenceFilter").value;
+      const status = $("statusFilter").value;
+      filtered = records.filter(record => {
+        const meta = record.evaluation_metadata;
+        const searchable = [
+          record.sample_id, record.model_input.url, record.model_input.request_body,
+          meta.candidate_reason, meta.review_comment
+        ].join(" ").toLowerCase();
+        return (!query || searchable.includes(query))
+          && (!label || meta.ground_truth_label === label)
+          && (!confidence || meta.candidate_confidence === confidence)
+          && (!status || (meta.manual_review_status || "pending") === status);
+      });
+      $("summary").textContent = `${counts()} · ${filtered.length} shown`;
+      renderList();
+    }
+
+    function savedReviews() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function persistReviews() {
+      const reviews = Object.fromEntries(
+        records
+          .filter(record => (record.evaluation_metadata.manual_review_status || "pending") !== "pending")
+          .map(record => [
+            record.sample_id,
+            {
+              reviewed_ground_truth_label: record.evaluation_metadata.reviewed_ground_truth_label,
+              reviewed_attack_type: record.evaluation_metadata.reviewed_attack_type,
+              manual_review_status: record.evaluation_metadata.manual_review_status,
+              reviewer: record.evaluation_metadata.reviewer,
+              review_comment: record.evaluation_metadata.review_comment,
+              reviewed_at: record.evaluation_metadata.reviewed_at
+            }
+          ])
+      );
+      localStorage.setItem(storageKey, JSON.stringify(reviews));
+    }
+
+    function renderList() {
+      $("list").replaceChildren();
+      filtered.forEach(record => {
+        const button = document.createElement("button");
+        button.className = "record-item" + (record.sample_id === selectedId ? " active" : "");
+        const meta = record.evaluation_metadata;
+        const reviewedLabel = meta.reviewed_ground_truth_label || meta.ground_truth_label;
+        button.innerHTML = `<strong>${escapeHtml(record.sample_id)}</strong><small>${escapeHtml(reviewedLabel)} · ${escapeHtml(meta.reviewed_attack_type || meta.attack_type)} · ${escapeHtml(meta.candidate_confidence)} · ${escapeHtml(meta.manual_review_status || "pending")}</small>`;
+        button.onclick = () => renderEditor(record);
+        $("list").append(button);
+      });
+      if (!filtered.some(r => r.sample_id === selectedId) && filtered.length) renderEditor(filtered[0]);
+    }
+
+    function renderEditor(record) {
+      selectedId = record.sample_id;
+      const meta = record.evaluation_metadata;
+      const input = record.model_input;
+      $("editor").innerHTML = `
+        <div class="record-header">
+          <div><h2>${escapeHtml(record.sample_id)}</h2><span class="muted">${escapeHtml(record.provenance.source_label || meta.source_label)} · row ${escapeHtml(record.provenance.source_record_number)}</span></div>
+          <span>Reviewed: <b>${escapeHtml(meta.reviewed_ground_truth_label || meta.ground_truth_label)} / ${escapeHtml(meta.reviewed_attack_type || meta.attack_type)}</b></span>
+        </div>
+        <div class="metadata">
+          <div><b>Original label</b>${escapeHtml(meta.source_label)} (${escapeHtml(meta.source_classification)})</div>
+          <div><b>Binary mapping</b>${escapeHtml(meta.ground_truth_label)}</div>
+          <div><b>Reviewed binary</b>${escapeHtml(meta.reviewed_ground_truth_label || "(not reviewed)")}</div>
+          <div><b>Candidate confidence</b>${escapeHtml(meta.candidate_confidence)}</div>
+        </div>
+        <h3>HTTP request</h3>
+        <div class="mono">${[
+          `${input.http_method} ${input.url}`,
+          `Query: ${input.query_parameters || "(empty)"}`,
+          `Body: ${input.request_body || "(empty)"}`,
+          `User-Agent: ${input.user_agent}`,
+          `Status: ${input.status_code ?? "not available"}`,
+          `Source IP: ${input.src_ip ?? "not available"}`
+        ].map(escapeHtml).join("\\n")}</div>
+        <p><b>Candidate reason:</b> ${escapeHtml(meta.candidate_reason)}</p>
+        <div class="grid">
+          <label>Binary label
+            <select id="reviewBinary">
+              <option value="benign" ${(meta.reviewed_ground_truth_label || meta.ground_truth_label) === "benign" ? "selected" : ""}>benign</option>
+              <option value="malicious" ${(meta.reviewed_ground_truth_label || meta.ground_truth_label) === "malicious" ? "selected" : ""}>malicious</option>
+              <option value="ambiguous" ${(meta.reviewed_ground_truth_label || meta.ground_truth_label) === "ambiguous" ? "selected" : ""}>ambiguous</option>
+            </select>
+          </label>
+          <label>Reviewed subtype
+            <select id="reviewSubtype">
+              ${["None", "SQL Injection", "XSS", "Path Traversal", "Brute Force Login", "Other / Unknown"].map(
+                value => `<option value="${value}" ${meta.reviewed_attack_type === value || (!meta.reviewed_attack_type && meta.attack_type === value) ? "selected" : ""}>${value}</option>`
+              ).join("")}
+            </select>
+          </label>
+          <label>Review status
+            <select id="reviewStatus">
+              ${["pending", "confirmed", "corrected", "ambiguous"].map(
+                value => `<option value="${value}" ${(meta.manual_review_status || "pending") === value ? "selected" : ""}>${value}</option>`
+              ).join("")}
+            </select>
+          </label>
+          <label>Reviewer
+            <input id="reviewer" value="${escapeHtml(meta.reviewer || "")}" placeholder="Name or initials">
+          </label>
+          <label class="full">Review evidence and comment
+            <textarea id="reviewComment" placeholder="Explain why the label or subtype should remain or change">${escapeHtml(meta.review_comment || "")}</textarea>
+          </label>
+          <button id="saveReview">Save review</button>
+        </div>`;
+      $("saveReview").onclick = () => saveReview(record);
+      $("reviewBinary").onchange = () => {
+        if ($("reviewBinary").value === "benign") {
+          $("reviewSubtype").value = "None";
+        }
+      };
+    }
+
+    function saveReview(record) {
+      const meta = record.evaluation_metadata;
+      meta.reviewed_ground_truth_label = $("reviewBinary").value;
+      meta.reviewed_attack_type = $("reviewSubtype").value;
+      if (meta.reviewed_ground_truth_label === "benign") {
+        meta.reviewed_attack_type = "None";
+      }
+      meta.traffic_category = meta.reviewed_attack_type === "None"
+        ? "Benign / Normal"
+        : meta.reviewed_attack_type;
+      meta.manual_review_status = $("reviewStatus").value;
+      meta.reviewer = $("reviewer").value.trim();
+      meta.review_comment = $("reviewComment").value.trim();
+      meta.reviewed_at = new Date().toISOString();
+      persistReviews();
+      applyFilters();
+      renderEditor(record);
+      const notice = document.createElement("p");
+      notice.textContent = `Saved: ${meta.reviewed_ground_truth_label} / ${meta.reviewed_attack_type}`;
+      notice.style.color = "#166534";
+      notice.style.fontWeight = "700";
+      $("editor").prepend(notice);
+    }
+
+    function download(name, content, type) {
+      const blob = new Blob([content], {type});
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = name;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    $("file").onchange = async event => {
+      try {
+        records = parseJsonl(await event.target.files[0].text());
+        const previous = savedReviews();
+        let restored = 0;
+        records.forEach(record => {
+          if (!previous[record.sample_id]) return;
+          Object.assign(record.evaluation_metadata, previous[record.sample_id]);
+          restored += 1;
+        });
+        applyFilters();
+        if (records.length) renderEditor(records[0]);
+        if (restored) $("summary").textContent += ` · restored ${restored} local reviews`;
+      } catch (error) {
+        alert(error.message);
+      }
+    };
+    ["search", "labelFilter", "confidenceFilter", "statusFilter"].forEach(id => {
+      $(id).oninput = applyFilters;
+      $(id).onchange = applyFilters;
+    });
+    $("exportJsonl").onclick = () => {
+      if (!records.length) return alert("Load a JSONL file first.");
+      download(
+        "csic_external_validation_200_reviewed.jsonl",
+        records.map(record => JSON.stringify(record)).join("\\n") + "\\n",
+        "application/x-ndjson"
+      );
+    };
+    $("exportCsv").onclick = () => {
+      if (!records.length) return alert("Load a JSONL file first.");
+      const header = [
+        "sample_id", "source_label", "original_ground_truth_label",
+        "reviewed_ground_truth_label", "original_attack_type",
+        "reviewed_attack_type", "candidate_confidence",
+        "manual_review_status", "reviewer", "review_comment", "url", "request_body"
+      ];
+      const rows = records.map(record => {
+        const meta = record.evaluation_metadata;
+        return [
+          record.sample_id, meta.source_label, meta.ground_truth_label,
+          meta.reviewed_ground_truth_label || "", meta.attack_type,
+          meta.reviewed_attack_type || "", meta.candidate_confidence,
+          meta.manual_review_status || "pending", meta.reviewer || "",
+          meta.review_comment || "", record.model_input.url,
+          record.model_input.request_body
+        ].map(escapeCsv).join(",");
+      });
+      download(
+        "csic_review.csv",
+        [header.map(escapeCsv).join(","), ...rows].join("\\n"),
+        "text/csv;charset=utf-8"
+      );
+    };
+  </script>
+</body>
+</html>
