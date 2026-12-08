@@ -450,6 +450,45 @@ independent holdout; run manifests retain prompt, dataset, knowledge-base,
 and runner hashes. Prompt versions are summarized in
 Appendix~\ref{appendix-secure-prompt-versions}.
 
+\subsection{Execution Tracing with MLflow}\label{mlflow-tracing}
+
+To make individual C4 decisions inspectable, the ModSec-WP C4 run was
+repeated with MLflow Tracing (version 3.18.0) writing to a local SQLite
+tracking store. The traced run reuses the same model, prompt v5/examples
+v2, top-\emph{k} = 3, and knowledge base as the reported evaluation; MLflow
+only observes execution and does not change inputs, prompts, or scoring.
+The run processes the 800 pairs under the experiment
+\emph{ModSec-WP prompt-injection C1-C4} with four parallel workers.
+
+Each record produces one root trace, named after its \texttt{sample\_id},
+with two child spans:
+
+\begin{itemize}
+\tightlist
+\item
+  a \texttt{RETRIEVER} span for the ChromaDB query, recording the query,
+  the retrieved document IDs, and their distances; and
+\item
+  a LangChain \texttt{ChatOpenAI} span captured by MLflow autologging,
+  recording the prompt sent to the model, the response, and token usage.
+\end{itemize}
+
+The root span stores the detector output, the selected route, prompt and
+example versions, retrieved evidence IDs, the structured analysis, output
+validity, and citation validation. Ground-truth labels are stored only in
+the saved result file, not in the model input.
+
+The run produced 800 root traces, 800 retrieval spans, and 800 model
+spans, with all 800 outputs schema-valid and the detector flagging the 400
+adversarial records. A run manifest records SHA-256 hashes of the dataset,
+knowledge base, prompt, examples, and runner code; the run resumes from
+saved responses and refuses to continue if any of these inputs change.
+The run also stores per-record responses and aggregate trace counts.
+Appendix~\ref{appendix-mlflow-artifacts} shows examples of the manifest,
+a per-record result, and the run summary. Tracing supports manual
+inspection of failure cases (Section~\ref{failure-analysis}); the local
+tracking store is not part of the shared repository.
+
 \section{Ethical and Security
 Considerations}\label{ethical-and-security-considerations}
 
