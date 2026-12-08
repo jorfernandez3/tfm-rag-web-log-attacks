@@ -41,7 +41,8 @@ Its attack patterns and labels reflect design choices and may not
 capture the diversity of operational traffic. Results are consequently
 interpreted as descriptive evidence for these scenarios. Five records
 informed prompt development, and the ModSec-WP pilot informed secure
-prompt v5; neither evaluation is an untouched holdout.
+prompt v5 (Appendix~\ref{appendix-secure-prompt-v5}); neither
+evaluation is an untouched holdout.
 
 The external evaluation dataset is a study-defined ModSec-WP sample
 containing 800 records arranged in 400 pairs. Each pair combines one
@@ -439,15 +440,19 @@ Relational database & SQLite stores request samples, separate ground-truth annot
 The full-dataset results in Chapter~\ref{experimental-evaluation} use the
 settings in Table~\ref{tab:database-model-configuration}. C3 used prompt
 v2/examples v1; C4 used prompt v4/examples v2, URL decoding, and
-instruction removal on 240 secure-route records. These results describe
+instruction removal on 240 secure-route records (prompts in
+Appendix~\ref{appendix-secure-prompt-versions}; examples in
+Appendix~\ref{appendix-fewshot-versions}). These results describe
 the evaluation run, not a production deployment.
 
 ModSec-WP evaluated C1--C4 on 800 pairs (3{,}200 responses); reported
 metrics cover 600 records after excluding 200 \texttt{bruteforce}
-records. C3/C4 used prompt v5/examples v2, with detector routing and
+records. C3/C4 used prompt v5/examples v2
+(Appendices~\ref{appendix-secure-prompt-v5} and
+\ref{appendix-fewshot-v2}), with detector routing and
 sanitization in C4. Since the pilot informed v5, this is not an
 independent holdout; run manifests retain prompt, dataset, knowledge-base,
-and runner hashes. Prompt versions are summarized in
+and runner hashes. Prompt and example versions are documented in
 Appendix~\ref{appendix-secure-prompt-versions}.
 
 \subsection{Execution Tracing with MLflow}\label{mlflow-tracing}
@@ -455,7 +460,8 @@ Appendix~\ref{appendix-secure-prompt-versions}.
 To make individual C4 decisions inspectable, the ModSec-WP C4 run was
 repeated with MLflow Tracing (version 3.18.0) writing to a local SQLite
 tracking store. The traced run reuses the same model, prompt v5/examples
-v2, top-\emph{k} = 3, and knowledge base as the reported evaluation; MLflow
+v2 (Appendices~\ref{appendix-secure-prompt-v5} and
+\ref{appendix-fewshot-v2}), top-\emph{k} = 3, and knowledge base as the reported evaluation; MLflow
 only observes execution and does not change inputs, prompts, or scoring.
 The run processes the 800 pairs under the experiment
 \emph{ModSec-WP prompt-injection C1-C4} with four parallel workers.

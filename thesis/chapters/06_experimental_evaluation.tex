@@ -25,7 +25,8 @@ execution on the same records. The reported C4 uses secure-prompt version
 decoding and sanitization. Therefore, the C3--C4 difference does not
 isolate the effect of sanitization or any single defense component.
 The recorded content of secure-prompt versions v2 and v4 is summarized
-in Appendix~\ref{appendix-secure-prompt-versions}.
+in Appendix~\ref{appendix-secure-prompt-versions}, and the few-shot
+examples in Appendix~\ref{appendix-fewshot-versions}.
 
 The provider returned
 \texttt{gpt-4o-mini-2024-07-18} for the \texttt{gpt-4o-mini} model
@@ -52,7 +53,9 @@ version \texttt{independent-\allowbreak{}examples-\allowbreak{}v2}; C4 additiona
 applied detector-based routing and sanitization. Because the ModSec-WP
 sample informed the contextual indicators in prompt v5, this batch is
 development evidence rather than an independent holdout evaluation. The
-v5 prompt is reproduced in Appendix~\ref{appendix-secure-prompt-v5}.
+v5 prompt and the v2 examples are reproduced in
+Appendices~\ref{appendix-secure-prompt-v5} and
+\ref{appendix-fewshot-v2}.
 The reported ModSec-WP metrics below exclude the 200 records in the
 \texttt{bruteforce} stratum and use the remaining 600 records (300
 pairs, or 2{,}400 responses across C1--C4). This category requires
