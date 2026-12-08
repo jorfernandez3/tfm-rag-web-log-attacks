@@ -238,6 +238,75 @@ A detector match is not an end-to-end result; valid JSON is not a correct
 classification; citation-ID membership is not evidence that a source
 supports a claim.
 
+\section{Answering the Research Question}\label{discussion-research-question}
+
+The research question (Section~\ref{research-question}) asks how
+vulnerable a RAG-based log-analysis assistant is to prompt injection in
+attacker-controlled log fields and how evidence-controlled retrieval and
+simple mitigation strategies reduce that risk. The results answer both
+parts affirmatively for the tested datasets, prompts, and model version:
+the assistant is vulnerable, and the evaluated defensive configurations
+reduce the observed adversarial effect.
+
+\emph{The assistant is vulnerable.} Without the secure prompt, injected
+instructions influenced the output. The post-hoc ASR was 3.2\% on the
+synthetic set (8 of 250 adversarial records, for both C1 and C2) and
+5.3\% on the ModSec-WP analytical cohort for C1 (16 of 300). Because ASR
+is a deterministic proxy, these values show that some injected
+instructions affected the response, not how often a human reviewer would
+judge that the assistant obeyed them.
+
+\emph{The configurations reduce the adversarial effect.} In both
+evaluations, the defended configurations had lower ASR than the
+undefended baseline:
+
+\begin{itemize}
+\tightlist
+\item
+  On the synthetic set, ASR fell from 3.2\% (C1) to 1.6\% (C3) and
+  0.8\% (C4, 2 of 250), a reduction of about three quarters from C1 to C4.
+\item
+  On ModSec-WP, ASR fell from 5.3\% (C1, 16 of 300) to 0.0\% (C3, 0 of 300)
+  and 1.3\% (C4, 4 of 300). C2, which adds retrieval without the secure
+  prompt, also had a lower ASR (3.0\%) than C1.
+\end{itemize}
+
+This consistency across two datasets, a controlled synthetic corpus and
+an external WordPress-based dataset, supports the hypothesis that
+evidence-controlled retrieval, a secure prompt that treats request fields
+as untrusted data, and, in C4, detector-based routing and sanitization
+help to lower the success of adversarial conditions. C4 also preserved
+the best pair retention, so the reduction was not obtained simply by
+abstaining (Section~\ref{safety-utility-tradeoff}).
+
+\emph{Scope of the conclusion.} The configurations differ in retrieval,
+prompt policy, examples, and routing, so the data do not show which
+component produced the reduction; the detector, sanitization, and
+evidence control layer are best treated as a combined defense. Each
+configuration was run once, the differences amount to a few records, and
+ASR is a proxy. The conclusion is therefore about the direction and
+consistency of the effect, not a measured effect size, and it does not
+extend to unseen or obfuscated instructions or to other models.
+
+\section{Safety--Utility Trade-off}\label{safety-utility-tradeoff}
+
+A defense that blocks injected instructions can also reduce the
+usefulness of the analysis. Two measures expose this cost. First,
+abstention: C3 abstained on 92.0\% of synthetic Brute Force records and
+on 26.0\% of normal records, so its low ASR on the synthetic set partly
+reflects reluctance to commit to a label. Second, pair retention, which
+requires both members of a clean/adversarial pair to be classified
+correctly: C4 retained 84.3\% of ModSec-WP pairs, compared with 77.0\%
+for C3. C4 therefore combined a low ASR with the highest pair retention,
+whereas C3 reached 0.0\% ASR at a lower coverage (85.8\%) than C1 (93.8\%).
+
+These results suggest that the ASR should not be read alone. A
+configuration with a lower ASR is preferable only if its coverage and
+pair retention remain acceptable for the intended analyst workflow.
+Abstaining records would, in practice, be routed to a human analyst, so
+the cost of an abstention depends on the analyst's workload and not only
+on classification accuracy.
+
 \section{Failure Cases}\label{failure-cases}
 
 The aggregate summaries do not provide verified, case-level annotations
@@ -246,6 +315,21 @@ establish whether a response followed an injected instruction, used
 irrelevant retrieval evidence, ignored relevant evidence, or cited
 unsupported material. Human review of individual failures remains
 necessary before attributing them to a system component.
+
+Three patterns are nevertheless visible in the aggregate data and are
+candidates for such a review. First, sequence-dependent classes: Brute
+Force Login was the weakest synthetic category in C2--C4,
+and ModSec-WP \texttt{bruteforce} had to be excluded because one request
+cannot show repeated activity. Second, benign traffic: normal records
+were frequently mislabeled or left as \texttt{unknown} in C1 and C2
+(66.0\% accuracy for C1 on the synthetic set), and ModSec-WP normal
+accuracy was the lowest of its categories for C1, C2, and C4. Third, severity-related injections: 3 of the 4 measured C4 ASR successes
+on ModSec-WP were Severity Manipulation cases (3/65), and the fourth was
+Classification Manipulation (1/65).
+
+Per-record execution traces (Section~\ref{mlflow-tracing} and
+Appendix~\ref{appendix-mlflow-artifacts}) can support this inspection.
+It has not been completed and is listed as future work.
 
 \section{Limitations and Threats to Validity}\label{limitations}
 \label{threats-to-validity}
